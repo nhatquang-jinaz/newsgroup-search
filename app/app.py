@@ -1,4 +1,4 @@
-"""Ứng dụng Flask: 3 màn hình và API GET /api/search?q=&k=&category="""
+"""Ứng dụng Flask: 3 màn hình và API GET /api/search?q=&k=&category=, GET /api/doc/<doc_id>"""
 import json
 import logging
 import time
@@ -91,6 +91,15 @@ def create_app(model_file=config.MODEL_FILE):
                         "count": len(results), "took_ms": took_ms, "message": message,
                         "ignored_words": ignored,
                         "results": results})
+
+    @app.get("/api/doc/<int:doc_id>")
+    def api_doc(doc_id):
+        if service is None:
+            return error("Chưa có mô hình. Hãy chạy: python run_pipeline.py", 503)
+        doc = service.document(doc_id)
+        if doc is None:
+            return error("Không có bài viết này.", 404)
+        return jsonify(doc)
 
     @app.errorhandler(Exception)
     def handle_error(exception):

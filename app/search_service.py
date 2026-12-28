@@ -48,6 +48,14 @@ class SearchService:
             })
         return results
 
+    def document(self, doc_id):
+        """Toàn văn một bài viết (đã làm sạch header, footer, trích dẫn), None nếu không có."""
+        found = self.docs[self.docs["doc_id"] == doc_id]
+        if found.empty:
+            return None
+        doc = found.iloc[0]
+        return {"doc_id": doc_id, "category": doc["category"], "text": doc["text"]}
+
     def has_known_terms(self, query):
         return self.vectorizer.transform([query]).nnz > 0
 

@@ -1,41 +1,63 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_searchbox.html" import searchbox %}
 {% block title %}Giới thiệu{% endblock %}
 {% block content %}
-<h1>Công cụ tìm kiếm bài viết theo nội dung</h1>
-<p class="lead">Nhập từ khóa hoặc một đoạn văn tiếng Anh, hệ thống xếp hạng các bài đăng gần nội dung nhất bằng TF-IDF và cosine similarity.</p>
-<form action="/search" method="get" role="search">
-  <label for="home-q">Bạn muốn tìm gì?</label>
-  <textarea id="home-q" name="q" rows="2" maxlength="{{ max_length }}" required placeholder="nasa space shuttle mission"></textarea>
-  <div class="row"><button type="submit">Tìm bài viết</button></div>
-</form>
+<section class="hero">
+  <h1>Công cụ tìm kiếm bài viết theo nội dung</h1>
+  <p class="lead">Nhập vài từ khóa hoặc cả một đoạn văn. Hệ thống xếp hạng các bài đăng gần nội dung nhất bằng TF-IDF và Cosine Similarity, kèm lý do vì sao mỗi bài được chọn.</p>
+  <form action="/search" method="get" role="search" class="search-form">
+    {{ searchbox('home-q', max_length, limit=true) }}
+  </form>
+  <div class="examples">
+    <span>Thử ngay:</span>
+    {% for text in ['nasa space shuttle mission', 'brake pads replacement', 'treatment for migraine headaches', 'israel and palestinian peace talks'] %}
+    <a class="chip" href="{{ url_for('search_page', q=text) }}">{{ text }}</a>
+    {% endfor %}
+  </div>
+</section>
 
-<h2>Mục tiêu đề tài</h2>
-<p>Trả lời câu hỏi: TF-IDF kết hợp cosine similarity có xếp hạng đúng tài liệu liên quan và phản hồi đủ nhanh cho ứng dụng web không?</p>
+<section class="section">
+  <h2>Cách hoạt động</h2>
+  <ol class="steps">
+    <li><h3>Làm sạch văn bản</h3><p>Chuyển chữ thường, bỏ email, URL và ký tự không phải chữ cái.</p></li>
+    <li><h3>Biểu diễn TF-IDF</h3><p>Từ xuất hiện nhiều trong bài nhưng hiếm trong kho có trọng số cao.</p></li>
+    <li><h3>So khớp cosine</h3><p>Truy vấn thành vector cùng không gian, điểm tương đồng từ 0 đến 1.</p></li>
+    <li><h3>Xếp hạng Top-K</h3><p>Sắp xếp giảm dần, kèm các từ khóa đóng góp nhiều nhất.</p></li>
+  </ol>
+</section>
 
-<h2>Cách hoạt động</h2>
-<ol>
-  <li>Làm sạch văn bản: chuyển chữ thường, bỏ email, URL và ký tự không phải chữ cái.</li>
-  <li>Biểu diễn mỗi bài thành một vector TF-IDF: từ xuất hiện nhiều trong bài nhưng hiếm trong kho có trọng số cao.</li>
-  <li>Biến truy vấn thành vector trong cùng không gian và tính cosine similarity (từ 0 đến 1).</li>
-  <li>Sắp xếp giảm dần, trả về Top-K bài kèm các từ khóa đóng góp nhiều nhất.</li>
-</ol>
+<section class="section">
+  <h2>Dữ liệu</h2>
+  {% if data %}
+  <p class="sub">{{ data.kept_rows }} bài đăng từ 20 Newsgroups (thập niên 1990), thuộc {{ categories|length }} chủ đề, đã bỏ headers, footers và phần trích dẫn. Chọn một chủ đề để tìm trong chủ đề đó.</p>
+  <ul class="topics">
+    {% for c in categories %}
+    <li><a href="{{ url_for('search_page', category=c) }}">
+      <span class="mono">{{ c }}</span>
+      <span class="topic-count">{{ data.category_by_split[c].values()|sum }} bài</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="banner warning">{{ icon('alert') }}<span>Chưa có dữ liệu. Chạy <code>python run_pipeline.py</code> trước.</span></p>
+  {% endif %}
+</section>
 
-<h2>Dữ liệu</h2>
-{% if data %}
-<p>{{ data.kept_rows }} bài đăng từ 20 Newsgroups (thập niên 1990), thuộc {{ categories|length }} chủ đề. Đã bỏ headers, footers và phần trích dẫn.</p>
-<div class="scroll"><table>
-  <tr><th>Chủ đề</th><th class="num">Số bài</th></tr>
-  {% for c in categories %}
-  <tr><td class="group">{{ c }}</td><td class="num">{{ data.category_by_split[c].values()|sum }}</td></tr>
-  {% endfor %}
-</table></div>
-{% else %}
-<p>Chưa có dữ liệu. Chạy <code>python run_pipeline.py</code> trước.</p>
-{% endif %}
-
-<h2>Công nghệ</h2>
-<p>Python, pandas, scikit-learn, matplotlib, Flask, HTML/CSS/JavaScript thuần.</p>
-
-<h2>Phạm vi</h2>
-<p class="note">Kết quả chỉ phản ánh độ giống về từ vựng. Mô hình không hiểu nghĩa, không nhận biết từ đồng nghĩa và không hỗ trợ tiếng Việt.</p>
+<section class="section about">
+  <div>
+    <h2>Mục tiêu đề tài</h2>
+    <p>Trả lời câu hỏi: TF-IDF kết hợp Cosine Similarity có xếp hạng đúng tài liệu liên quan và phản hồi đủ nhanh cho ứng dụng web không?</p>
+    <p><a href="/dashboard">Xem kết quả đánh giá trên Dashboard</a></p>
+  </div>
+  <div>
+    <h2>Công nghệ</h2>
+    <p>Python, pandas, scikit-learn, matplotlib, Flask, HTML/CSS/JavaScript thuần.</p>
+  </div>
+  <div>
+    <h2>Phạm vi</h2>
+    <p>Kết quả chỉ phản ánh độ giống về từ vựng. Mô hình không hiểu nghĩa, không nhận biết từ đồng nghĩa và không hỗ trợ tiếng Việt.</p>
+  </div>
+</section>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='searchbox.js') }}"></script>{% endblock %}

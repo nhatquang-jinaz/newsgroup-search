@@ -1,29 +1,78 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_searchbox.html" import searchbox %}
 {% block title %}Tìm kiếm{% endblock %}
 {% block content %}
-<h1>Tìm kiếm</h1>
-<form id="search-form" novalidate>
-  <label for="q">Từ khóa hoặc đoạn văn tiếng Anh (tối đa {{ max_length }} ký tự)</label>
-  <textarea id="q" rows="3" placeholder="nasa space shuttle mission"></textarea>
-  <div class="row">
-    <label>Số kết quả (1–{{ max_k }}) <input id="k" type="number" min="1" max="{{ max_k }}" value="{{ default_k }}"></label>
-    <label>Chủ đề
-      <select id="category">
-        <option value="">Tất cả</option>
-        {% for c in categories %}<option>{{ c }}</option>{% endfor %}
-      </select>
-    </label>
-    <button type="submit">Tìm</button>
+<div class="search-column">
+  <section class="hero compact">
+    <h1>Tìm bài viết theo nội dung</h1>
+    <p class="lead">Mô tả điều bạn cần bằng tiếng Anh, kết quả được xếp theo độ giống nội dung.</p>
+  </section>
+
+  <form id="search-form" class="search-form" novalidate role="search">
+    {{ searchbox('q', max_length) }}
+
+    <fieldset class="filters">
+      <legend>Chủ đề</legend>
+      <label class="chip"><input type="radio" name="category" value="" checked><span>Tất cả</span></label>
+      {% for c in categories %}
+      <label class="chip"><input type="radio" name="category" value="{{ c }}"><span class="mono">{{ c }}</span></label>
+      {% endfor %}
+    </fieldset>
+
+    <div class="options">
+      <label for="k">Số kết quả <span class="muted">(1–{{ max_k }})</span></label>
+      <span class="stepper">
+        <button type="button" data-step="-1" aria-label="Bớt một kết quả">−</button>
+        <input id="k" type="number" min="1" max="{{ max_k }}" value="{{ default_k }}">
+        <button type="button" data-step="1" aria-label="Thêm một kết quả">+</button>
+      </span>
+    </div>
+  </form>
+
+  <p id="status" class="summary" role="status"></p>
+  <div id="notice"></div>
+  <p id="legend" class="legend" hidden>{{ icon('info', 16) }}<span><strong>Điểm cosine</strong> đo độ giống từ vựng trên thang 0–1, không phải xác suất bài thuộc một chủ đề. Mỗi đoạn màu trên thanh là phần đóng góp của một từ khóa.</span></p>
+  <div id="results" aria-live="off"></div>
+</div>
+
+<template id="state-start">
+  <div class="state">
+    <span class="state-icon">{{ icon('search', 26) }}</span>
+    <h2>Bạn muốn tìm gì?</h2>
+    <p>Nhập truy vấn ở ô phía trên, hoặc bấm một ví dụ.</p>
+    <div class="examples">
+      {% for text in ['nasa space shuttle mission', 'brake pads replacement', 'treatment for migraine headaches', 'israel and palestinian peace talks'] %}
+      <button type="button" class="chip example">{{ text }}</button>
+      {% endfor %}
+    </div>
   </div>
-  <div class="row">
-    <span class="muted">Thử:</span>
-    {% for text in ['nasa space shuttle mission', 'brake pads replacement', 'treatment for migraine headaches', 'israel and palestinian peace talks'] %}
-    <button type="button" class="example">{{ text }}</button>
-    {% endfor %}
+</template>
+<template id="state-empty">
+  <div class="state">
+    <span class="state-icon">{{ icon('question', 26) }}</span>
+    <h2>Không tìm thấy bài viết phù hợp</h2>
+    <p class="state-message"></p>
+    <p class="muted">Thử dùng từ tiếng Anh cụ thể hơn, hoặc bỏ bộ lọc chủ đề.</p>
+    <button type="button" class="btn all-topics" hidden>Tìm trong tất cả chủ đề</button>
   </div>
-</form>
-<p id="status" role="status"></p>
-<p id="legend" class="muted" hidden>Thanh dài bằng điểm cosine trên thang 0–1; mỗi đoạn là phần đóng góp của một từ khóa.</p>
-<div id="results"></div>
+</template>
+<template id="state-error">
+  <div class="state error" role="alert">
+    <span class="state-icon">{{ icon('alert', 26) }}</span>
+    <h2>Chưa thực hiện được tìm kiếm</h2>
+    <p class="state-message"></p>
+    <button type="button" class="btn retry">Thử lại</button>
+  </div>
+</template>
+<template id="state-loading">
+  <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+</template>
+<template id="icon-alert">{{ icon('alert') }}</template>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='searchbox.js') }}"></script>
 <script src="{{ url_for('static', filename='search.js') }}"></script>
 {% endblock %}

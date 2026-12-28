@@ -1,104 +1,293 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Dashboard{% endblock %}
+
 {% macro f3(x) %}{{ '%.3f' % x }}{% endmacro %}
-{% macro figure(name, caption) %}
-<figure><img src="/figures/{{ name }}.png" alt="{{ caption }}" loading="lazy"><figcaption>{{ caption }}</figcaption></figure>
+
+{% macro legend(items) %}
+<ul class="chart-legend">{% for name, color in items %}<li><i style="background: var({{ color }})"></i>{{ name }}</li>{% endfor %}</ul>
 {% endmacro %}
+
+{# Cột ngang theo nhóm, giá trị 0–1. groups: [(tên nhóm, [(tên chuỗi, giá trị, màu)])] #}
+{% macro bars(groups, mono=false) %}
+<div class="bars">
+  {% for label, rows in groups %}
+  <div class="bar-group">
+    <span class="bar-label {{ 'mono' if mono }}">{{ label }}</span>
+    <div>
+      {% for name, value, color in rows %}
+      <div class="bar-row" title="{{ name }}: {{ f3(value) }}">
+        <span class="sr-only">{{ name }}:</span>
+        <span class="track"><i style="width: {{ (value * 100)|round(2) }}%; background: var({{ color }})"></i></span>
+        <span class="value">{{ f3(value) }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro kpi(symbol, label, value, note) %}
+<div class="kpi">
+  <span class="kpi-label">{{ icon(symbol, 16) }}{{ label }}</span>
+  <strong>{{ value }}</strong>
+  <span class="kpi-note">{{ note }}</span>
+</div>
+{% endmacro %}
+
 {% block content %}
-<h1>Dashboard đánh giá</h1>
+<header class="page-head">
+  <h1>Dashboard đánh giá</h1>
+  {% if test and validation and data %}
+  <p class="lead">Trên {{ test.n_queries }} truy vấn test, TF-IDF đạt Precision@10 = {{ f3(test.methods['TF-IDF']['p@10']) }}, baseline đếm từ khóa đạt {{ f3(test.methods['Keyword Overlap']['p@10']) }}.</p>
+  {% endif %}
+</header>
+
 {% if not test or not validation or not data %}
-<p class="note">Chưa có kết quả đánh giá. Chạy <code>python run_pipeline.py</code> rồi tải lại trang.</p>
+<p class="banner warning">{{ icon('alert') }}<span>Chưa có kết quả đánh giá. Chạy <code>python run_pipeline.py</code> rồi tải lại trang.</span></p>
 {% else %}
 {% set tfidf = test.methods['TF-IDF'] %}{% set base = test.methods['Keyword Overlap'] %}
-<p class="lead">Trên {{ test.n_queries }} truy vấn test, TF-IDF đạt Precision@10 = {{ f3(tfidf['p@10']) }}, baseline đếm từ khóa đạt {{ f3(base['p@10']) }}.</p>
-<p><a href="#ket-qua">Kết quả test</a> | <a href="#loi">Phân tích lỗi</a> | <a href="#thi-nghiem">Thí nghiệm</a> | <a href="#du-lieu">Dữ liệu</a> | <a href="#model-card">Model Card</a></p>
+{% set categories = data.category_by_split.keys()|list %}
+{% set method_colors = [('Keyword Overlap', '--base'), ('TF-IDF', '--primary')] %}
 
-<h2 id="ket-qua">Kết quả cuối trên test</h2>
-<p class="muted">{{ test.n_queries }} truy vấn, kho {{ test.n_docs }} bài chưa dùng để huấn luyện hay chọn cấu hình.</p>
-<div class="scroll"><table>
-  <tr><th>Phương pháp</th><th class="num">P@5</th><th class="num">P@10</th><th>KTC 95% của P@10</th><th class="num">MRR</th><th class="num">Xếp hạng TB (ms)</th><th class="num">p95 (ms)</th></tr>
-  {% for name, s in test.methods.items() %}
-  <tr><td>{{ name }}</td><td class="num">{{ f3(s['p@5']) }}</td><td class="num">{{ f3(s['p@10']) }}</td>
-      <td>{{ f3(s['p@10_ci95'][0]) }} – {{ f3(s['p@10_ci95'][1]) }}</td><td class="num">{{ f3(s['mrr']) }}</td>
-      <td class="num">{{ '%.2f' % s.time_ms_mean }}</td><td class="num">{{ '%.2f' % s.time_ms_p95 }}</td></tr>
-  {% endfor %}
-</table></div>
-<p>So theo từng truy vấn, TF-IDF tốt hơn ở {{ test.paired.tfidf_better }}, bằng ở {{ test.paired.equal }} và kém hơn ở {{ test.paired.tfidf_worse }} truy vấn.
-Chênh lệch P@10 trung bình {{ '%+.3f' % test.paired['mean_diff_p@10'] }}, khoảng tin cậy 95% từ {{ '%+.3f' % test.paired.ci95[0] }} đến {{ '%+.3f' % test.paired.ci95[1] }}.</p>
-<p>Một lần tìm đầy đủ trên chỉ mục web {{ test.web_index_time_ms.n_docs }} bài (xếp hạng, từ khóa, đoạn trích; k={{ test.api_search_time_ms.k }}):
-trung bình {{ '%.1f' % test.api_search_time_ms.mean }} ms, p95 {{ '%.1f' % test.api_search_time_ms.p95 }} ms. Số đo phụ thuộc máy chạy.</p>
-{{ figure('test_compare', 'Cả ba chỉ số của TF-IDF và baseline trên test.') }}
-{{ figure('test_by_category', 'P@10 theo chủ đề. Mỗi chủ đề chỉ có 4 truy vấn nên chênh lệch giữa các chủ đề chưa chắc chắn.') }}
-{{ figure('test_confusion', 'Ma trận lỗi: bài trả về thuộc chủ đề nào. Tính trên số bài thực sự trả về, nên khác P@10 khi truy vấn có ít hơn 10 kết quả.') }}
+<section class="kpis" aria-label="Số liệu chính">
+  {{ kpi('docs', 'Bài viết trong hệ thống', data.kept_rows, 'sau làm sạch, từ ' ~ data.raw_rows ~ ' bài') }}
+  {{ kpi('tag', 'Chủ đề', categories|length, 'từ 20 Newsgroups') }}
+  {{ kpi('question', 'Truy vấn thử nghiệm', validation.n_queries + test.n_queries, validation.n_queries ~ ' validation, ' ~ test.n_queries ~ ' test') }}
+  {{ kpi('clock', 'Thời gian tìm TB', '%.1f ms' % test.api_search_time_ms.mean, 'tìm đầy đủ, k=' ~ test.api_search_time_ms.k ~ '; tùy máy') }}
+  {{ kpi('target', 'P@5 (test)', '%.3f' % tfidf['p@5'], 'baseline ' ~ '%.3f' % base['p@5']) }}
+  {{ kpi('target', 'P@10 (test)', '%.3f' % tfidf['p@10'], 'baseline ' ~ '%.3f' % base['p@10']) }}
+  {{ kpi('target', 'MRR (test)', '%.3f' % tfidf['mrr'], 'baseline ' ~ '%.3f' % base['mrr']) }}
+</section>
 
-<h2 id="loi">Phân tích lỗi</h2>
-<p class="muted">Ba nhận xét dưới bảng viết theo lần chạy ngày 2026-12-25; chạy lại với nguồn dữ liệu khác thì cần xem lại.</p>
-<div class="scroll"><table>
-  <tr><th>Truy vấn kém</th><th>Chủ đề đúng</th><th class="num">P@10</th><th class="num">Số bài khớp</th><th>Hay nhầm sang</th><th>Từ ngoài từ vựng</th></tr>
-  {% for r in test.worst_queries %}
-  <tr><td>{{ r.query }}</td><td class="group">{{ r.category }}</td><td class="num">{{ '%.1f' % r['p@10'] }}</td><td class="num">{{ r.n_matched }}</td>
-      <td>{% for c, n in r.confused_with.items() %}<span class="group">{{ c }}</span> ({{ n }}){% if not loop.last %}, {% endif %}{% else %}-{% endfor %}</td>
-      <td>{{ r.out_of_vocab|join(', ') or '-' }}</td></tr>
-  {% endfor %}
-</table></div>
-<ul>
-  <li><strong>Khớp nhờ một từ chung chung:</strong> bài lạc chủ đề thường chỉ trùng một từ như <code>fuel</code>, <code>sent</code> hay <code>young</code>.</li>
-  <li><strong>Từ đa nghĩa:</strong> <code>drivers</code> (người lái xe) khớp với trình điều khiển thiết bị trong nhóm phần cứng Mac.</li>
-  <li><strong>Từ vựng bị cắt:</strong> giới hạn min_df và max_features loại các từ hiếm như <code>hezbollah</code>, <code>horsepower</code>; baseline giữ đủ từ nên có lúc thắng.</li>
-</ul>
+<nav class="subnav" aria-label="Các mục của Dashboard">
+  <a href="#ket-qua">Kết quả test</a><a href="#loi">Phân tích lỗi</a><a href="#thi-nghiem">Thí nghiệm</a><a href="#du-lieu">Dữ liệu</a><a href="#model-card">Model Card</a>
+</nav>
 
-<h2 id="thi-nghiem">Thí nghiệm trên validation</h2>
-<p class="muted">{{ validation.n_queries }} truy vấn riêng của validation. Chỉ các số này được dùng để chọn cấu hình.</p>
-<h3>Thí nghiệm 1 và 2</h3>
-<div class="scroll"><table>
-  <tr><th>Phương án</th><th class="num">P@5</th><th class="num">P@10</th><th class="num">MRR</th><th class="num">Số chiều</th></tr>
-  {% for group, label in [(validation.exp1, 'TN1'), (validation.exp2, 'TN2')] %}{% for name, s in group.items() %}
-  <tr><td>{{ label }}: {{ name }}</td><td class="num">{{ f3(s['p@5']) }}</td><td class="num">{{ f3(s['p@10']) }}</td><td class="num">{{ f3(s.mrr) }}</td><td class="num">{{ s.vocab_size }}</td></tr>
-  {% endfor %}{% endfor %}
-</table></div>
-{{ figure('exp1', 'TN1: TF-IDF dùng cấu hình đã chọn, so với đếm từ khóa.') }}
-{{ figure('exp2', 'TN2: chỉ thay n-gram, giữ min_df=2, max_df=0,8, không giới hạn từ vựng.') }}
-<h3>Thí nghiệm 3: min_df, max_df và số chiều từ vựng</h3>
-<p>Mỗi dòng chỉ đổi một tham số quanh cấu hình tham chiếu (unigram, min_df=2, max_df=0,8, không giới hạn).</p>
-<div class="scroll"><table>
-  <tr><th>Tham số</th><th>Giá trị</th><th class="num">Số chiều</th><th class="num">P@5</th><th class="num">P@10</th><th class="num">MRR</th></tr>
-  {% for r in validation.ablation %}
-  <tr><td><code>{{ r.param }}</code></td><td>{{ r.value }}</td><td class="num">{{ r.vocab_size }}</td><td class="num">{{ f3(r['p@5']) }}</td><td class="num">{{ f3(r['p@10']) }}</td><td class="num">{{ f3(r.mrr) }}</td></tr>
-  {% endfor %}
-</table></div>
-{{ figure('exp3_min_df', 'Ảnh hưởng của min_df.') }}
-{{ figure('exp3_max_df', 'max_df không đổi kết quả: sau khi bỏ stop word, không từ nào xuất hiện trong quá 30% số bài.') }}
-{{ figure('exp3_max_features', 'Ảnh hưởng của số chiều tối đa.') }}
-<p>Đã thử {{ validation.n_configs }} cấu hình. P@10 của cấu hình được chọn qua 5 cách chia train/validation:
-{% for v in validation['seed_p@10'] %}{{ f3(v) }}{% if not loop.last %}, {% endif %}{% endfor %}.
-Mức dao động này cỡ bằng chênh lệch giữa các cấu hình, nên không nên coi cấu hình được chọn là vượt trội rõ rệt.</p>
+<section id="ket-qua" class="section">
+  <h2>Kết quả cuối trên test</h2>
+  <p class="sub">{{ test.n_queries }} truy vấn, kho {{ test.n_docs }} bài chưa dùng để huấn luyện hay chọn cấu hình.</p>
+  <div class="grid two">
+    <div class="panel">
+      <h3>Keyword Overlap và TF-IDF</h3>
+      {{ legend(method_colors) }}
+      {% set groups = [] %}
+      {% for label, key in [('P@5', 'p@5'), ('P@10', 'p@10'), ('MRR', 'mrr')] %}
+      {% set _ = groups.append((label, [('Keyword Overlap', base[key], '--base'), ('TF-IDF', tfidf[key], '--primary')])) %}
+      {% endfor %}
+      {{ bars(groups) }}
+    </div>
+    <div class="panel">
+      <h3>So theo từng truy vấn (P@10)</h3>
+      {% set p = test.paired %}
+      <div class="split" aria-hidden="true">
+        <span style="flex: {{ p.tfidf_better }}; background: var(--success)"></span>
+        <span style="flex: {{ p.equal }}; background: var(--line-strong)"></span>
+        <span style="flex: {{ p.tfidf_worse }}; background: var(--base)"></span>
+      </div>
+      <ul class="split-legend">
+        <li><i style="background: var(--success)"></i>TF-IDF tốt hơn <b>{{ p.tfidf_better }}</b></li>
+        <li><i style="background: var(--line-strong)"></i>Bằng nhau <b>{{ p.equal }}</b></li>
+        <li><i style="background: var(--base)"></i>TF-IDF kém hơn <b>{{ p.tfidf_worse }}</b></li>
+      </ul>
+      <p>Chênh lệch P@10 trung bình <strong>{{ '%+.3f' % p['mean_diff_p@10'] }}</strong>, khoảng tin cậy 95% từ {{ '%+.3f' % p.ci95[0] }} đến {{ '%+.3f' % p.ci95[1] }}.</p>
+      <p class="muted">Một lần tìm đầy đủ trên chỉ mục web {{ test.web_index_time_ms.n_docs }} bài: trung bình {{ '%.1f' % test.api_search_time_ms.mean }} ms, p95 {{ '%.1f' % test.api_search_time_ms.p95 }} ms.</p>
+    </div>
+  </div>
 
-<h2 id="du-lieu">Dữ liệu</h2>
-<p>{{ data.raw_rows }} bài thuộc 8 chủ đề, giữ lại {{ data.kept_rows }}.
-Đã loại {% for reason, n in data.removed_by_reason.items() %}{{ n }} bài {{ reason }}{% if not loop.last %} và {% endif %}{% endfor %}.
-Chia phân tầng: train {{ data.split_sizes.train }}, validation {{ data.split_sizes.val }}, test {{ data.split_sizes.test }}. Nguồn tệp: {{ data.source }}.</p>
-{{ figure('eda_categories', 'Phân bố chủ đề trên train: khá cân bằng nên không cần lấy mẫu lại.') }}
-{{ figure('eda_length', 'Độ dài bài lệch phải mạnh, lý do dùng sublinear_tf và chuẩn hóa L2.') }}
+  <div class="panel">
+    <table class="stack">
+      <thead><tr><th>Phương pháp</th><th class="num">P@5</th><th class="num">P@10</th><th>KTC 95% của P@10</th><th class="num">MRR</th><th class="num">Xếp hạng TB (ms)</th><th class="num">p95 (ms)</th></tr></thead>
+      <tbody>
+      {% for name, s in test.methods.items() %}
+      <tr><td data-label="Phương pháp">{{ name }}</td><td data-label="P@5" class="num">{{ f3(s['p@5']) }}</td><td data-label="P@10" class="num">{{ f3(s['p@10']) }}</td>
+        <td data-label="KTC 95% của P@10">{{ f3(s['p@10_ci95'][0]) }} – {{ f3(s['p@10_ci95'][1]) }}</td><td data-label="MRR" class="num">{{ f3(s['mrr']) }}</td>
+        <td data-label="Xếp hạng TB (ms)" class="num">{{ '%.2f' % s.time_ms_mean }}</td><td data-label="p95 (ms)" class="num">{{ '%.2f' % s.time_ms_p95 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <h3>P@10 theo chủ đề</h3>
+      {{ legend(method_colors) }}
+      {% set groups = [] %}
+      {% for c in categories %}
+      {% set _ = groups.append((c, [('Keyword Overlap', test['baseline_p@10_by_category'][c], '--base'), ('TF-IDF', test['p@10_by_category'][c], '--primary')])) %}
+      {% endfor %}
+      {{ bars(groups, mono=true) }}
+      <p class="muted">Mỗi chủ đề chỉ có 4 truy vấn nên chênh lệch giữa các chủ đề chưa chắc chắn.</p>
+    </div>
+    <div class="panel">
+      <h3>Ma trận lỗi của TF-IDF (%)</h3>
+      <p class="muted">Hàng: chủ đề của truy vấn. Cột (đánh số theo thứ tự hàng): chủ đề của bài được trả về.</p>
+      <table class="heatmap">
+        <thead><tr><th></th>{% for c in categories %}<th title="{{ c }}">{{ loop.index }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in test.confusion %}{% set actual = categories[loop.index0] %}
+        <tr><th class="mono" title="{{ actual }}">{{ loop.index }}. {{ actual }}</th>
+          {% for v in row %}<td class="{{ 'dark' if v > 0.5 }}" style="background: rgba(79, 70, 229, {{ v|round(3) }})" title="{{ actual }} → {{ categories[loop.index0] }}: {{ '%.1f' % (v * 100) }}%">{{ (v * 100)|round|int if v > 0 else '·' }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p class="muted">Tính trên số bài thực sự trả về, nên khác P@10 khi truy vấn có ít hơn 10 kết quả.</p>
+    </div>
+  </div>
+</section>
+
+<section id="loi" class="section">
+  <h2>Phân tích lỗi</h2>
+  <p class="sub">Những truy vấn test mà TF-IDF làm kém nhất.</p>
+  <div class="panel">
+    <table class="stack">
+      <thead><tr><th>Truy vấn</th><th>Chủ đề đúng</th><th class="num">P@10</th><th class="num">Số bài khớp</th><th>Hay nhầm sang</th><th>Từ ngoài từ vựng</th></tr></thead>
+      <tbody>
+      {% for r in test.worst_queries %}
+      <tr><td data-label="Truy vấn">{{ r.query }}</td><td data-label="Chủ đề đúng"><span class="mono">{{ r.category }}</span></td>
+        <td data-label="P@10" class="num">{{ '%.1f' % r['p@10'] }}</td><td data-label="Số bài khớp" class="num">{{ r.n_matched }}</td>
+        <td data-label="Hay nhầm sang"><span>{% for c, n in r.confused_with.items() %}<span class="mono">{{ c }}</span> ({{ n }}){% if not loop.last %}, {% endif %}{% else %}-{% endfor %}</span></td>
+        <td data-label="Từ ngoài từ vựng">{{ r.out_of_vocab|join(', ') or '-' }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="grid three">
+    <div class="panel"><h3>Khớp nhờ một từ chung chung</h3><p>Bài lạc chủ đề thường chỉ trùng một từ như <code>fuel</code>, <code>sent</code> hay <code>young</code>.</p></div>
+    <div class="panel"><h3>Từ đa nghĩa</h3><p><code>drivers</code> (người lái xe) khớp với trình điều khiển thiết bị trong nhóm phần cứng Mac.</p></div>
+    <div class="panel"><h3>Từ vựng bị cắt</h3><p>Giới hạn min_df và max_features loại các từ hiếm như <code>hezbollah</code>, <code>horsepower</code>; baseline giữ đủ từ nên có lúc thắng.</p></div>
+  </div>
+  <p class="muted">Ba nhận xét trên viết theo lần chạy ngày 2026-12-25; chạy lại với nguồn dữ liệu khác thì cần xem lại.</p>
+</section>
+
+<section id="thi-nghiem" class="section">
+  <h2>Thí nghiệm trên validation</h2>
+  <p class="sub">{{ validation.n_queries }} truy vấn riêng của validation. Chỉ các số này được dùng để chọn cấu hình.</p>
+  <div class="grid two">
+    {% for title, group, colors, note in [
+      ('TN1: đếm từ khóa và TF-IDF', validation.exp1, ['--base', '--primary'], 'TF-IDF dùng cấu hình đã chọn.'),
+      ('TN2: unigram và (1,2)-gram', validation.exp2, ['--secondary', '--primary'], 'Chỉ thay n-gram, giữ min_df=2, max_df=0,8, không giới hạn từ vựng.')] %}
+    <div class="panel">
+      <h3>{{ title }}</h3>
+      {% set names = group.keys()|list %}
+      {{ legend([(names[0], colors[0]), (names[1], colors[1])]) }}
+      {% set groups = [] %}
+      {% for label, key in [('P@5', 'p@5'), ('P@10', 'p@10'), ('MRR', 'mrr')] %}
+      {% set _ = groups.append((label, [(names[0], group[names[0]][key], colors[0]), (names[1], group[names[1]][key], colors[1])])) %}
+      {% endfor %}
+      {{ bars(groups) }}
+      <p class="muted">{{ note }} Số chiều: {{ group[names[0]].vocab_size }} và {{ group[names[1]].vocab_size }}.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h3>TN3: min_df, max_df và số chiều từ vựng</h3>
+  <p class="sub">Mỗi dòng chỉ đổi một tham số quanh cấu hình tham chiếu (unigram, min_df=2, max_df=0,8, không giới hạn). Cột màu là P@10.</p>
+  <div class="grid three">
+    {% for param, note in [('min_df', 'Các giá trị thử cho P@10 chênh nhau rất ít.'), ('max_df', 'Không đổi: sau khi bỏ stop word, không từ nào xuất hiện trong quá 30% số bài.'), ('max_features', 'Giới hạn 2000 chiều làm P@10 giảm rõ.')] %}
+    <div class="panel">
+      <h4><code>{{ param }}</code></h4>
+      <table class="ablation">
+        <thead><tr><th>Giá trị</th><th class="num">Số chiều</th><th>P@10</th></tr></thead>
+        <tbody>
+        {% for r in validation.ablation if r.param == param %}
+        <tr title="P@5 {{ f3(r['p@5']) }}, MRR {{ f3(r.mrr) }}"><td>{{ r.value }}</td><td class="num">{{ r.vocab_size }}</td>
+          <td><span class="bar-row"><span class="track"><i style="width: {{ (r['p@10'] * 100)|round(2) }}%; background: var(--primary)"></i></span><span class="value">{{ f3(r['p@10']) }}</span></span></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p class="muted">{{ note }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <p>Đã thử {{ validation.n_configs }} cấu hình. P@10 của cấu hình được chọn qua 5 cách chia train/validation:
+  {% for v in validation['seed_p@10'] %}{{ f3(v) }}{% if not loop.last %}, {% endif %}{% endfor %}.
+  Mức dao động này cỡ bằng chênh lệch giữa các cấu hình, nên không nên coi cấu hình được chọn là vượt trội rõ rệt.</p>
+</section>
+
+<section id="du-lieu" class="section">
+  <h2>Dữ liệu</h2>
+  <p class="sub">{{ data.raw_rows }} bài thuộc {{ categories|length }} chủ đề, giữ lại {{ data.kept_rows }}.
+  Đã loại {% for reason, n in data.removed_by_reason.items() %}{{ n }} bài {{ reason }}{% if not loop.last %} và {% endif %}{% endfor %}. Nguồn tệp: {{ data.source }}.</p>
+  <div class="grid two">
+    <div class="panel">
+      <h3>Số bài theo chủ đề</h3>
+      {{ legend([('train ' ~ data.split_sizes.train, '--primary'), ('validation ' ~ data.split_sizes.val, '--secondary'), ('test ' ~ data.split_sizes.test, '--tertiary')]) }}
+      {% set totals = [] %}{% for c in categories %}{% set _ = totals.append(data.category_by_split[c].values()|sum) %}{% endfor %}
+      {% set largest = totals|max %}
+      <div class="bars">
+        {% for c in categories %}{% set n = data.category_by_split[c] %}
+        <div class="bar-group">
+          <span class="bar-label mono">{{ c }}</span>
+          <div class="bar-row" title="{{ c }}: train {{ n.train }}, validation {{ n.val }}, test {{ n.test }}">
+            <span class="track stacked">
+              {% for split, color in [('train', '--primary'), ('val', '--secondary'), ('test', '--tertiary')] %}<i style="width: {{ (n[split] / largest * 100)|round(2) }}%; background: var({{ color }})"></i>{% endfor %}
+            </span>
+            <span class="value">{{ totals[loop.index0] }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="muted">Các chủ đề khá cân bằng nên chỉ chia phân tầng, không lấy mẫu lại.</p>
+    </div>
+    <div class="panel">
+      <h3>Độ dài bài viết (train)</h3>
+      <dl class="facts">
+        <div><dt>Trung vị</dt><dd>{{ data.train_tokens['50%']|round|int }} từ</dd></div>
+        <div><dt>Trung bình</dt><dd>{{ data.train_tokens.mean|round|int }} từ</dd></div>
+        <div><dt>Dài nhất</dt><dd>{{ data.train_tokens.max|round|int }} từ</dd></div>
+      </dl>
+      <img class="figure" src="/figures/eda_length.png" alt="Biểu đồ tần suất độ dài bài viết trên train" width="980" height="560">
+      <p class="muted">Độ dài lệch phải mạnh, lý do dùng sublinear_tf và chuẩn hóa L2.</p>
+    </div>
+  </div>
+  <details class="panel">
+    <summary>Ảnh biểu đồ PNG (để chèn vào báo cáo)</summary>
+    <div class="grid two">
+      {% for name in ['test_compare', 'test_by_category', 'test_confusion', 'exp1', 'exp2', 'exp3_min_df', 'exp3_max_df', 'exp3_max_features', 'eda_categories', 'eda_length'] %}
+      <a href="/figures/{{ name }}.png" target="_blank" rel="noopener"><img class="figure" src="/figures/{{ name }}.png" alt="{{ name }}" loading="lazy"><span>{{ name }}.png</span></a>
+      {% endfor %}
+    </div>
+  </details>
+</section>
 {% endif %}
 
-<h2 id="model-card">Model Card</h2>
-<h3>Mục tiêu</h3>
-<p>Xếp hạng bài đăng 20 Newsgroups theo độ giống nội dung với truy vấn, phục vụ học tập.</p>
-<h3>Cách hoạt động</h3>
-<p>TF-IDF (tf dạng logarit, bỏ stop word tiếng Anh, chuẩn hóa L2) và cosine similarity. Vectorizer chỉ fit trên train. Nhãn chủ đề không phải đặc trưng tìm kiếm, chỉ dùng để đánh giá và cho bộ lọc.</p>
-{% if model %}
-<p>Cấu hình: n-gram {{ model.params.ngram_range|join(' đến ') }}, min_df {{ model.params.min_df }}, max_df {{ model.params.max_df }},
-max_features {{ model.params.max_features or 'không giới hạn' }}; từ vựng {{ model.vocab_size }} chiều; seed {{ model.seed }};
-Python {{ model.versions.python }}, scikit-learn {{ model.versions.sklearn }}.</p>
-{% endif %}
-<h3>Giới hạn</h3>
-<ul>
-  <li>Chỉ so khớp từ vựng: không hiểu từ đồng nghĩa, phủ định, ngữ cảnh. Truy vấn không có từ nào trong từ vựng sẽ không có kết quả.</li>
-  <li>Chỉ tiếng Anh. Dữ liệu là bài đăng thập niên 1990, có thể chứa quan điểm thiên lệch hoặc gây khó chịu.</li>
-  <li>Bài rất ngắn chỉ trùng một từ có thể được xếp trên bài dài trùng nhiều từ.</li>
-  <li>Chỉ số đo trên kho test riêng, còn web tìm trên toàn bộ bài viết, nên chỉ số không đo trực tiếp chất lượng trên web.</li>
-  <li>"Liên quan" được tính theo chủ đề, nên P@K không đo được mức độ đúng ý của từng truy vấn.</li>
-  <li>Bộ truy vấn nhỏ (bản nháp do AI hỗ trợ soạn), nên khoảng tin cậy rộng.</li>
-  <li>Không dùng để kiểm chứng thông tin, tư vấn y tế hay kết luận chính trị.</li>
-</ul>
+<section id="model-card" class="section">
+  <h2>Model Card</h2>
+  <div class="grid two">
+    <div class="panel">
+      <h3>Mục tiêu</h3>
+      <p>Xếp hạng bài đăng 20 Newsgroups theo độ giống nội dung với truy vấn, phục vụ học tập.</p>
+      <h3>Cách hoạt động</h3>
+      <p>TF-IDF (tf dạng logarit, bỏ stop word tiếng Anh, chuẩn hóa L2) và cosine similarity. Vectorizer chỉ fit trên train. Nhãn chủ đề không phải đặc trưng tìm kiếm, chỉ dùng để đánh giá và cho bộ lọc.</p>
+      {% if model %}
+      <h3>Cấu hình</h3>
+      <dl class="facts">
+        <div><dt>n-gram</dt><dd>{{ model.params.ngram_range|join(' đến ') }}</dd></div>
+        <div><dt>min_df</dt><dd>{{ model.params.min_df }}</dd></div>
+        <div><dt>max_df</dt><dd>{{ model.params.max_df }}</dd></div>
+        <div><dt>max_features</dt><dd>{{ model.params.max_features or 'không giới hạn' }}</dd></div>
+        <div><dt>Từ vựng</dt><dd>{{ model.vocab_size }} chiều</dd></div>
+        <div><dt>Seed</dt><dd>{{ model.seed }}</dd></div>
+        <div><dt>Python</dt><dd>{{ model.versions.python }}</dd></div>
+        <div><dt>scikit-learn</dt><dd>{{ model.versions.sklearn }}</dd></div>
+      </dl>
+      {% endif %}
+    </div>
+    <div class="panel">
+      <h3>Giới hạn</h3>
+      <ul class="limits">
+        <li>Chỉ so khớp từ vựng: không hiểu từ đồng nghĩa, phủ định, ngữ cảnh. Truy vấn không có từ nào trong từ vựng sẽ không có kết quả.</li>
+        <li>Chỉ tiếng Anh. Dữ liệu là bài đăng thập niên 1990, có thể chứa quan điểm thiên lệch hoặc gây khó chịu.</li>
+        <li>Bài rất ngắn chỉ trùng một từ có thể được xếp trên bài dài trùng nhiều từ.</li>
+        <li>Chỉ số đo trên kho test riêng, còn web tìm trên toàn bộ bài viết, nên chỉ số không đo trực tiếp chất lượng trên web.</li>
+        <li>"Liên quan" được tính theo chủ đề, nên P@K không đo được mức độ đúng ý của từng truy vấn.</li>
+        <li>Bộ truy vấn nhỏ (bản nháp do AI hỗ trợ soạn), nên khoảng tin cậy rộng.</li>
+        <li>Không dùng để kiểm chứng thông tin, tư vấn y tế hay kết luận chính trị.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 {% endblock %}

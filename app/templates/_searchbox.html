@@ -1,0 +1,13 @@
+{# Ô tìm kiếm dùng chung cho trang giới thiệu và trang tìm kiếm #}
+{% from "_icons.html" import icon %}
+{% macro searchbox(field_id, max_length, limit=false) %}
+<div class="searchbox">
+  <span class="searchbox-icon">{{ icon('search', 22) }}</span>
+  <label class="sr-only" for="{{ field_id }}">Từ khóa hoặc đoạn văn tiếng Anh</label>
+  <textarea id="{{ field_id }}" name="q" rows="1" {% if limit %}maxlength="{{ max_length }}" required{% endif %}
+            data-max="{{ max_length }}" placeholder="Nhập từ khóa hoặc đoạn văn tiếng Anh…" spellcheck="false"></textarea>
+  <button type="button" class="clear" aria-label="Xóa nội dung" hidden>{{ icon('x') }}</button>
+  <button type="submit" class="btn primary submit"><span class="spinner" aria-hidden="true"></span><span>Tìm kiếm</span></button>
+</div>
+<p class="hint"><span><kbd>Enter</kbd> để tìm, <kbd>Shift</kbd> + <kbd>Enter</kbd> để xuống dòng</span><span class="counter"></span></p>
+{% endmacro %}
