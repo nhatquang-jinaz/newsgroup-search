@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Giới thiệu{% endblock %}
+{% block content %}
+<h1>Công cụ tìm kiếm bài viết theo nội dung</h1>
+<p class="lead">Nhập từ khóa hoặc một đoạn văn tiếng Anh, hệ thống xếp hạng các bài đăng gần nội dung nhất bằng TF-IDF và cosine similarity.</p>
+<form action="/search" method="get" role="search">
+  <label for="home-q">Bạn muốn tìm gì?</label>
+  <textarea id="home-q" name="q" rows="2" maxlength="{{ max_length }}" required placeholder="nasa space shuttle mission"></textarea>
+  <div class="row"><button type="submit">Tìm bài viết</button></div>
+</form>
+
+<h2>Mục tiêu đề tài</h2>
+<p>Trả lời câu hỏi: TF-IDF kết hợp cosine similarity có xếp hạng đúng tài liệu liên quan và phản hồi đủ nhanh cho ứng dụng web không?</p>
+
+<h2>Cách hoạt động</h2>
+<ol>
+  <li>Làm sạch văn bản: chuyển chữ thường, bỏ email, URL và ký tự không phải chữ cái.</li>
+  <li>Biểu diễn mỗi bài thành một vector TF-IDF: từ xuất hiện nhiều trong bài nhưng hiếm trong kho có trọng số cao.</li>
+  <li>Biến truy vấn thành vector trong cùng không gian và tính cosine similarity (từ 0 đến 1).</li>
+  <li>Sắp xếp giảm dần, trả về Top-K bài kèm các từ khóa đóng góp nhiều nhất.</li>
+</ol>
+
+<h2>Dữ liệu</h2>
+{% if data %}
+<p>{{ data.kept_rows }} bài đăng từ 20 Newsgroups (thập niên 1990), thuộc {{ categories|length }} chủ đề. Đã bỏ headers, footers và phần trích dẫn.</p>
+<div class="scroll"><table>
+  <tr><th>Chủ đề</th><th class="num">Số bài</th></tr>
+  {% for c in categories %}
+  <tr><td class="group">{{ c }}</td><td class="num">{{ data.category_by_split[c].values()|sum }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p>Chưa có dữ liệu. Chạy <code>python run_pipeline.py</code> trước.</p>
+{% endif %}
+
+<h2>Công nghệ</h2>
+<p>Python, pandas, scikit-learn, matplotlib, Flask, HTML/CSS/JavaScript thuần.</p>
+
+<h2>Phạm vi</h2>
+<p class="note">Kết quả chỉ phản ánh độ giống về từ vựng. Mô hình không hiểu nghĩa, không nhận biết từ đồng nghĩa và không hỗ trợ tiếng Việt.</p>
+{% endblock %}

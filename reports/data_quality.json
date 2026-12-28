@@ -1,0 +1,72 @@
+{
+  "source": "gensim",
+  "source_url": "https://github.com/RaRe-Technologies/gensim-data/releases/download/20-newsgroups/20-newsgroups.gz",
+  "source_file": "20-newsgroups.gz",
+  "source_checksum": "md5:c92fd4f6640a86d5ba89eaad818a9891",
+  "downloaded": "2026-12-25",
+  "raw_rows": 7834,
+  "missing_text": 0,
+  "removed_by_reason": {
+    "quá ngắn hoặc rỗng": 334,
+    "trùng nội dung": 20
+  },
+  "kept_rows": 7480,
+  "split_sizes": {
+    "train": 5236,
+    "val": 1122,
+    "test": 1122
+  },
+  "category_by_split": {
+    "comp.graphics": {
+      "test": 141,
+      "train": 660,
+      "val": 142
+    },
+    "comp.sys.mac.hardware": {
+      "test": 138,
+      "train": 642,
+      "val": 138
+    },
+    "rec.autos": {
+      "test": 138,
+      "train": 644,
+      "val": 138
+    },
+    "rec.sport.baseball": {
+      "test": 140,
+      "train": 654,
+      "val": 140
+    },
+    "sci.med": {
+      "test": 143,
+      "train": 665,
+      "val": 142
+    },
+    "sci.space": {
+      "test": 141,
+      "train": 661,
+      "val": 141
+    },
+    "soc.religion.christian": {
+      "test": 146,
+      "train": 679,
+      "val": 146
+    },
+    "talk.politics.mideast": {
+      "test": 135,
+      "train": 631,
+      "val": 135
+    }
+  },
+  "train_tokens": {
+    "count": 5236.0,
+    "mean": 202.55672268907563,
+    "std": 514.425355564472,
+    "min": 5.0,
+    "25%": 46.0,
+    "50%": 90.5,
+    "75%": 183.0,
+    "max": 9435.0
+  },
+  "train_long_outliers": 523
+}

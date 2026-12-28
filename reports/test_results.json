@@ -1,0 +1,300 @@
+{
+  "n_queries": 32,
+  "n_docs": 1122,
+  "methods": {
+    "Keyword Overlap": {
+      "p@5": 0.75,
+      "p@10": 0.709375,
+      "mrr": 0.8572916666666666,
+      "time_ms_mean": 0.43685396875403626,
+      "time_ms_p95": 0.46194494997280344,
+      "p@10_ci95": [
+        0.61875,
+        0.79375
+      ]
+    },
+    "TF-IDF": {
+      "p@5": 0.8625,
+      "p@10": 0.78125,
+      "mrr": 0.9375,
+      "time_ms_mean": 0.7005435625053735,
+      "time_ms_p95": 0.7425631500041163,
+      "p@10_ci95": [
+        0.7093750000000001,
+        0.8468749999999999
+      ]
+    }
+  },
+  "p@10_by_category": {
+    "comp.graphics": 0.7,
+    "comp.sys.mac.hardware": 0.925,
+    "rec.autos": 0.6,
+    "rec.sport.baseball": 0.8,
+    "sci.med": 0.825,
+    "sci.space": 0.75,
+    "soc.religion.christian": 0.9,
+    "talk.politics.mideast": 0.75
+  },
+  "confusion": [
+    [
+      0.7,
+      0.125,
+      0.05,
+      0.0,
+      0.075,
+      0.025,
+      0.025,
+      0.0
+    ],
+    [
+      0.05,
+      0.925,
+      0.025,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0303,
+      0.0606,
+      0.7273,
+      0.0909,
+      0.0,
+      0.0303,
+      0.0303,
+      0.0303
+    ],
+    [
+      0.025,
+      0.025,
+      0.025,
+      0.8,
+      0.0,
+      0.05,
+      0.0,
+      0.075
+    ],
+    [
+      0.0,
+      0.05,
+      0.075,
+      0.0,
+      0.825,
+      0.0,
+      0.05,
+      0.0
+    ],
+    [
+      0.0,
+      0.025,
+      0.15,
+      0.05,
+      0.0,
+      0.75,
+      0.025,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.025,
+      0.0,
+      0.0,
+      0.0,
+      0.9,
+      0.075
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.025,
+      0.125,
+      0.75
+    ]
+  ],
+  "baseline_p@10_by_category": {
+    "comp.graphics": 0.55,
+    "comp.sys.mac.hardware": 0.85,
+    "rec.autos": 0.525,
+    "rec.sport.baseball": 0.625,
+    "sci.med": 0.65,
+    "sci.space": 0.675,
+    "soc.religion.christian": 0.875,
+    "talk.politics.mideast": 0.925
+  },
+  "paired": {
+    "mean_diff_p@10": 0.07187500000000001,
+    "ci95": [
+      0.009374999999999991,
+      0.1375
+    ],
+    "tfidf_better": 19,
+    "equal": 5,
+    "tfidf_worse": 8
+  },
+  "worst_queries": [
+    {
+      "n_matched": 3,
+      "out_of_vocab": [
+        "leaks"
+      ],
+      "query_id": "Q24",
+      "query": "convertible top leaks in the rain",
+      "category": "rec.autos",
+      "p@10": 0.3,
+      "rr": 1.0,
+      "confused_with": {},
+      "query_weights": {
+        "convertible": 0.72,
+        "rain": 0.69
+      }
+    },
+    {
+      "n_matched": 71,
+      "out_of_vocab": [],
+      "query_id": "Q23",
+      "query": "insurance cost for young drivers",
+      "category": "rec.autos",
+      "p@10": 0.4,
+      "rr": 0.5,
+      "confused_with": {
+        "comp.sys.mac.hardware": 2,
+        "rec.sport.baseball": 2
+      },
+      "query_weights": {
+        "insurance": 0.56,
+        "drivers": 0.53,
+        "young": 0.47,
+        "cost": 0.43
+      }
+    },
+    {
+      "n_matched": 31,
+      "out_of_vocab": [],
+      "query_id": "Q46",
+      "query": "probe sent to mars",
+      "category": "sci.space",
+      "p@10": 0.5,
+      "rr": 0.5,
+      "confused_with": {
+        "rec.sport.baseball": 2,
+        "soc.religion.christian": 1
+      },
+      "query_weights": {
+        "mars": 0.62,
+        "probe": 0.61,
+        "sent": 0.49
+      }
+    },
+    {
+      "n_matched": 66,
+      "out_of_vocab": [],
+      "query_id": "Q47",
+      "query": "rocket fuel and engine design for orbit",
+      "category": "sci.space",
+      "p@10": 0.5,
+      "rr": 0.5,
+      "confused_with": {
+        "rec.autos": 5
+      },
+      "query_weights": {
+        "rocket": 0.48,
+        "fuel": 0.47,
+        "orbit": 0.43,
+        "design": 0.43,
+        "engine": 0.42
+      }
+    },
+    {
+      "n_matched": 82,
+      "out_of_vocab": [],
+      "query_id": "Q07",
+      "query": "looking for animation and modeling package",
+      "category": "comp.graphics",
+      "p@10": 0.5,
+      "rr": 1.0,
+      "confused_with": {
+        "rec.autos": 2,
+        "sci.med": 2
+      },
+      "query_weights": {
+        "modeling": 0.61,
+        "animation": 0.54,
+        "package": 0.47,
+        "looking": 0.35
+      }
+    },
+    {
+      "n_matched": 79,
+      "out_of_vocab": [],
+      "query_id": "Q62",
+      "query": "history of zionism and jewish settlement",
+      "category": "talk.politics.mideast",
+      "p@10": 0.5,
+      "rr": 1.0,
+      "confused_with": {
+        "rec.sport.baseball": 4,
+        "soc.religion.christian": 1
+      },
+      "query_weights": {
+        "settlement": 0.62,
+        "zionism": 0.58,
+        "jewish": 0.39,
+        "history": 0.37
+      }
+    },
+    {
+      "n_matched": 17,
+      "out_of_vocab": [],
+      "query_id": "Q31",
+      "query": "yankees trade rumors",
+      "category": "rec.sport.baseball",
+      "p@10": 0.6,
+      "rr": 1.0,
+      "confused_with": {
+        "comp.sys.mac.hardware": 1,
+        "rec.autos": 1
+      },
+      "query_weights": {
+        "rumors": 0.63,
+        "yankees": 0.58,
+        "trade": 0.51
+      }
+    },
+    {
+      "n_matched": 68,
+      "out_of_vocab": [],
+      "query_id": "Q05",
+      "query": "free library for plotting three dimensional surfaces",
+      "category": "comp.graphics",
+      "p@10": 0.7,
+      "rr": 1.0,
+      "confused_with": {
+        "sci.med": 1,
+        "comp.sys.mac.hardware": 1
+      },
+      "query_weights": {
+        "plotting": 0.52,
+        "dimensional": 0.5,
+        "surfaces": 0.49,
+        "library": 0.39,
+        "free": 0.31
+      }
+    }
+  ],
+  "api_search_time_ms": {
+    "mean": 8.272214562495606,
+    "p95": 10.598830350016897,
+    "k": 10
+  },
+  "web_index_time_ms": {
+    "mean": 1.8569160625112602,
+    "p95": 1.9526475500470042,
+    "n_docs": 7480
+  }
+}

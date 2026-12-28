@@ -1,0 +1,65 @@
+query_id,split,category,query
+Q01,val,comp.graphics,how to convert gif image files to jpeg
+Q02,val,comp.graphics,3d rendering and ray tracing software
+Q03,val,comp.graphics,algorithm to draw polygons on screen
+Q04,val,comp.graphics,viewer program for displaying pictures
+Q05,test,comp.graphics,free library for plotting three dimensional surfaces
+Q06,test,comp.graphics,color quantization for 24 bit images
+Q07,test,comp.graphics,looking for animation and modeling package
+Q08,test,comp.graphics,reading tiff file format specification
+Q09,val,comp.sys.mac.hardware,upgrade memory in my macintosh
+Q10,val,comp.sys.mac.hardware,apple monitor shows no video
+Q11,val,comp.sys.mac.hardware,quadra scsi hard drive problem
+Q12,val,comp.sys.mac.hardware,which powerbook should I buy
+Q13,test,comp.sys.mac.hardware,adding simms to a mac lc
+Q14,test,comp.sys.mac.hardware,external floppy drive not working on apple
+Q15,test,comp.sys.mac.hardware,centris processor speed and fpu
+Q16,test,comp.sys.mac.hardware,connect printer to macintosh serial port
+Q17,val,rec.autos,car engine makes noise when starting
+Q18,val,rec.autos,manual versus automatic transmission
+Q19,val,rec.autos,buying a used sedan from a dealer
+Q20,val,rec.autos,brake pads and rotor replacement
+Q21,test,rec.autos,best oil change interval for my vehicle
+Q22,test,rec.autos,sports car horsepower and handling
+Q23,test,rec.autos,insurance cost for young drivers
+Q24,test,rec.autos,convertible top leaks in the rain
+Q25,val,rec.sport.baseball,pitcher earned run average this season
+Q26,val,rec.sport.baseball,who will win the world series
+Q27,val,rec.sport.baseball,best hitter batting average and home runs
+Q28,val,rec.sport.baseball,stadium attendance and ticket prices
+Q29,test,rec.sport.baseball,rookie shortstop fielding statistics
+Q30,test,rec.sport.baseball,should the designated hitter rule be abolished
+Q31,test,rec.sport.baseball,yankees trade rumors
+Q32,test,rec.sport.baseball,relief pitching in the bullpen
+Q33,val,sci.med,treatment for chronic migraine headaches
+Q34,val,sci.med,side effects of medication prescribed by doctor
+Q35,val,sci.med,diet and food allergies symptoms
+Q36,val,sci.med,is this disease caused by a virus or bacteria
+Q37,test,sci.med,kidney stones pain and prevention
+Q38,test,sci.med,cancer diagnosis and therapy options
+Q39,test,sci.med,yeast infection and antibiotics
+Q40,test,sci.med,what causes high blood pressure
+Q41,val,sci.space,nasa space shuttle mission launch
+Q42,val,sci.space,manned mission to the moon cost
+Q43,val,sci.space,satellite orbit around the earth
+Q44,val,sci.space,telescope observations of distant planets
+Q45,test,sci.space,solar sail spacecraft propulsion
+Q46,test,sci.space,probe sent to mars
+Q47,test,sci.space,rocket fuel and engine design for orbit
+Q48,test,sci.space,astronauts living on a space station
+Q49,val,soc.religion.christian,did jesus rise from the dead
+Q50,val,soc.religion.christian,salvation by faith or by works
+Q51,val,soc.religion.christian,interpretation of the bible scripture
+Q52,val,soc.religion.christian,why does god allow suffering
+Q53,test,soc.religion.christian,meaning of baptism in the church
+Q54,test,soc.religion.christian,the doctrine of the trinity
+Q55,test,soc.religion.christian,is homosexuality a sin according to christians
+Q56,test,soc.religion.christian,praying to saints and catholic tradition
+Q57,val,talk.politics.mideast,israel and palestinian peace talks
+Q58,val,talk.politics.mideast,armenian genocide and turkey
+Q59,val,talk.politics.mideast,occupied territories gaza and west bank
+Q60,val,talk.politics.mideast,arab countries war with israel
+Q61,test,talk.politics.mideast,lebanon hezbollah attacks
+Q62,test,talk.politics.mideast,history of zionism and jewish settlement
+Q63,test,talk.politics.mideast,greek and turkish conflict over cyprus
+Q64,test,talk.politics.mideast,azerbaijan armenians nagorno karabakh

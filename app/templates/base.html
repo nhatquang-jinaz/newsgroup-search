@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Tìm kiếm bài viết</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="brand">Tìm bài viết theo nội dung</span>
+      {% for url, endpoint, label in [('/', 'home', 'Giới thiệu'), ('/search', 'search_page', 'Tìm kiếm'), ('/dashboard', 'dashboard', 'Dashboard')] %}
+      <a href="{{ url }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

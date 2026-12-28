@@ -1,0 +1,7 @@
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+__pycache__/
+data/processed/
+data/raw/
+logs/

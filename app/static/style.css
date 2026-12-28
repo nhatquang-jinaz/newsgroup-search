@@ -1,0 +1,65 @@
+:root {
+  --ink: #17212b; --muted: #556270; --bg: #f5f7f9; --surface: #fff; --line: #d7dee6;
+  --blue: #2a78d6; --blue-dark: #174a85; --warn: #eb6834;
+  /* 5 sắc độ cho 5 từ khóa đóng góp nhiều nhất, phần còn lại màu xám */
+  --k0: #123e70; --k1: #1f5fa8; --k2: #2a78d6; --k3: #6aa5e6; --k4: #a9ccf2; --rest: #b9c1ca;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6;
+       font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+header nav { max-width: 920px; margin: 0 auto; padding: 0 1.2rem; display: flex; flex-wrap: wrap;
+             align-items: center; gap: 0 1.6rem; }
+header .brand { font-weight: 700; margin-right: auto; padding: .8rem 0; }
+header a { color: var(--muted); text-decoration: none; padding: .8rem 0; border-bottom: 3px solid transparent; }
+header a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--blue); }
+main { max-width: 920px; margin: 0 auto; padding: 1.8rem 1.2rem 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .6rem; letter-spacing: -.01em; }
+h2 { font-size: 1.3rem; margin: 2.4rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
+p, li { max-width: 72ch; }
+a { color: var(--blue-dark); }
+:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+.lead { font-size: 1.1rem; color: var(--muted); }
+.muted { color: var(--muted); font-size: .92rem; }
+.group { font-family: var(--mono); font-size: .92em; }
+
+textarea, input, select { font: inherit; color: inherit; background: var(--surface);
+  border: 1px solid #98a5b3; border-radius: 6px; padding: .45rem .6rem; }
+textarea { width: 100%; resize: vertical; }
+input[type="number"] { width: 5.5rem; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; margin-top: .7rem; }
+button, .button { font: inherit; font-weight: 600; background: var(--blue); color: #fff; border: 0;
+  border-radius: 6px; padding: .5rem 1.5rem; cursor: pointer; text-decoration: none; }
+button:hover, .button:hover { background: var(--blue-dark); }
+button.example { background: var(--surface); color: var(--blue-dark); border: 1px solid var(--line);
+  font-weight: 400; padding: .2rem .7rem; }
+button.example:hover { border-color: var(--blue); }
+.note { border-left: 4px solid var(--warn); padding-left: .9rem; }
+
+.result { background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: .9rem 1.1rem; margin-bottom: .8rem; overflow-wrap: anywhere; }
+.result-head { display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: baseline; }
+.result-head h2 { font-size: 1rem; margin: 0; padding: 0; border: 0; margin-right: auto; }
+.result-head .score { font-variant-numeric: tabular-nums; font-weight: 700; }
+.bar { display: flex; gap: 2px; height: 10px; background: #e8edf2; border-radius: 3px;
+  overflow: hidden; margin: .45rem 0 .5rem; }
+.bar span { height: 100%; }
+.keys { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding: 0; margin: 0 0 .5rem;
+  list-style: none; font-size: .9rem; }
+.keys i { display: inline-block; width: .7em; height: .7em; border-radius: 2px; margin-right: .35em; }
+.snippet { font-family: Georgia, "Times New Roman", serif; margin: 0; }
+mark { background: #fff0b8; color: inherit; border-radius: 2px; }
+
+.scroll { overflow-x: auto; margin: .6rem 0; }
+table { border-collapse: collapse; background: var(--surface); font-size: .93rem;
+  font-variant-numeric: tabular-nums; min-width: 60%; }
+th, td { border-bottom: 1px solid var(--line); padding: .4rem .7rem; text-align: left; vertical-align: top; }
+th { background: #eaeef3; font-weight: 600; }
+td.num, th.num { text-align: right; }
+figure { margin: 1rem 0; }
+figure img { display: block; max-width: 100%; height: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: .4rem; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .3rem; max-width: 72ch; }
+code { font-family: var(--mono); font-size: .92em; }

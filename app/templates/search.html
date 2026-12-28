@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Tìm kiếm{% endblock %}
+{% block content %}
+<h1>Tìm kiếm</h1>
+<form id="search-form" novalidate>
+  <label for="q">Từ khóa hoặc đoạn văn tiếng Anh (tối đa {{ max_length }} ký tự)</label>
+  <textarea id="q" rows="3" placeholder="nasa space shuttle mission"></textarea>
+  <div class="row">
+    <label>Số kết quả (1–{{ max_k }}) <input id="k" type="number" min="1" max="{{ max_k }}" value="{{ default_k }}"></label>
+    <label>Chủ đề
+      <select id="category">
+        <option value="">Tất cả</option>
+        {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Tìm</button>
+  </div>
+  <div class="row">
+    <span class="muted">Thử:</span>
+    {% for text in ['nasa space shuttle mission', 'brake pads replacement', 'treatment for migraine headaches', 'israel and palestinian peace talks'] %}
+    <button type="button" class="example">{{ text }}</button>
+    {% endfor %}
+  </div>
+</form>
+<p id="status" role="status"></p>
+<p id="legend" class="muted" hidden>Thanh dài bằng điểm cosine trên thang 0–1; mỗi đoạn là phần đóng góp của một từ khóa.</p>
+<div id="results"></div>
+<script src="{{ url_for('static', filename='search.js') }}"></script>
+{% endblock %}

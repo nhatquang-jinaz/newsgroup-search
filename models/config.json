@@ -1,0 +1,31 @@
+{
+  "params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 5,
+    "max_df": 0.3,
+    "max_features": 10000
+  },
+  "sublinear_tf": true,
+  "stop_words": "english",
+  "seed": 42,
+  "vocab_size": 10000,
+  "n_train": 5236,
+  "n_index": 7480,
+  "categories": [
+    "comp.graphics",
+    "comp.sys.mac.hardware",
+    "rec.autos",
+    "rec.sport.baseball",
+    "sci.med",
+    "sci.space",
+    "soc.religion.christian",
+    "talk.politics.mideast"
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1"
+  }
+}
