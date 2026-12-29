@@ -1,4 +1,4 @@
-# Model Card
+﻿# Model Card
 
 ## Mục tiêu
 Xếp hạng bài đăng 20 Newsgroups theo độ giống nội dung với truy vấn tiếng Anh, phục vụ học tập.
@@ -19,9 +19,9 @@ Chỉ mục web gồm cả 7.480 bài. Nhãn chủ đề không phải đặc tr
 | Phương pháp | P@5 | P@10 (KTC 95%) | MRR |
 |---|---|---|---|
 | Keyword Overlap | 0,750 | 0,709 (0,619 – 0,794) | 0,857 |
-| TF-IDF | 0,863 | 0,781 (0,709 – 0,847) | 0,938 |
+| TF-IDF | 0,863 | 0,781 (0,709 – 0,847) | 0,922 |
 
-Thời gian một lần tìm đầy đủ trên 7.480 bài: trung bình khoảng 7 ms trên máy đã chạy (phụ thuộc phần cứng).
+Thời gian một lần tìm đầy đủ trên 7.480 bài: trung bình khoảng 21 ms trên máy đã chạy (phụ thuộc phần cứng).
 
 ## Giới hạn
 - Chỉ so khớp từ vựng: không hiểu từ đồng nghĩa, phủ định, ngữ cảnh, từ đa nghĩa.

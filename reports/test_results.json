@@ -6,8 +6,8 @@
       "p@5": 0.75,
       "p@10": 0.709375,
       "mrr": 0.8572916666666666,
-      "time_ms_mean": 0.379028281246363,
-      "time_ms_p95": 0.4100032499934514,
+      "time_ms_mean": 0.995134309050627,
+      "time_ms_p95": 1.1288699693977833,
       "p@10_ci95": [
         0.61875,
         0.79375
@@ -16,9 +16,9 @@
     "TF-IDF": {
       "p@5": 0.8625,
       "p@10": 0.78125,
-      "mrr": 0.9375,
-      "time_ms_mean": 0.6307060937533748,
-      "time_ms_p95": 0.7151818000039611,
+      "mrr": 0.921875,
+      "time_ms_mean": 2.041824991465546,
+      "time_ms_p95": 2.580719999969005,
       "p@10_ci95": [
         0.7093750000000001,
         0.8468749999999999
@@ -211,6 +211,25 @@
       }
     },
     {
+      "n_matched": 79,
+      "out_of_vocab": [],
+      "query_id": "Q62",
+      "query": "history of zionism and jewish settlement",
+      "category": "talk.politics.mideast",
+      "p@10": 0.5,
+      "rr": 0.5,
+      "confused_with": {
+        "rec.sport.baseball": 4,
+        "soc.religion.christian": 1
+      },
+      "query_weights": {
+        "settlement": 0.62,
+        "zionism": 0.58,
+        "jewish": 0.39,
+        "history": 0.37
+      }
+    },
+    {
       "n_matched": 82,
       "out_of_vocab": [],
       "query_id": "Q07",
@@ -227,25 +246,6 @@
         "animation": 0.54,
         "package": 0.47,
         "looking": 0.35
-      }
-    },
-    {
-      "n_matched": 79,
-      "out_of_vocab": [],
-      "query_id": "Q62",
-      "query": "history of zionism and jewish settlement",
-      "category": "talk.politics.mideast",
-      "p@10": 0.5,
-      "rr": 1.0,
-      "confused_with": {
-        "rec.sport.baseball": 4,
-        "soc.religion.christian": 1
-      },
-      "query_weights": {
-        "settlement": 0.62,
-        "zionism": 0.58,
-        "jewish": 0.39,
-        "history": 0.37
       }
     },
     {
@@ -288,13 +288,13 @@
     }
   ],
   "api_search_time_ms": {
-    "mean": 6.83154359375493,
-    "p95": 7.341971150006543,
+    "mean": 21.19984381715767,
+    "p95": 23.989724973216653,
     "k": 10
   },
   "web_index_time_ms": {
-    "mean": 1.6269735624980797,
-    "p95": 1.785180399986075,
+    "mean": 4.6956594014773145,
+    "p95": 5.3784249583259225,
     "n_docs": 7480
   }
 }

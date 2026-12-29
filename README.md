@@ -1,11 +1,11 @@
-# Công cụ tìm kiếm bài viết theo nội dung (Project 02)
+﻿# Công cụ tìm kiếm bài viết theo nội dung (Project 02)
 
 TF-IDF + Cosine Similarity trên 20 Newsgroups (8 chủ đề), web Flask.
 
 | Trên 32 truy vấn test | P@5 | P@10 | MRR |
 |---|---|---|---|
 | Keyword Overlap (baseline) | 0,750 | 0,709 | 0,857 |
-| TF-IDF | 0,863 | 0,781 | 0,938 |
+| TF-IDF | 0,863 | 0,781 | 0,922 |
 
 ## Cài đặt và chạy (Python 3.12 trở lên)
 

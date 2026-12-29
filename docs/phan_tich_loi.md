@@ -1,4 +1,4 @@
-# Phân tích kết quả và lỗi
+﻿# Phân tích kết quả và lỗi
 
 Số liệu lấy từ `reports/`. Phân tích được viết **sau** khi chạy test và không dẫn tới thay đổi mô hình.
 
@@ -13,7 +13,7 @@ Số liệu lấy từ `reports/`. Phân tích được viết **sau** khi chạ
    từ 5.000 chiều trở lên chênh lệch rất nhỏ.
 4. **64 truy vấn tự xây dựng.** Xem `data/queries.csv`, `reports/test_per_query.csv`.
 
-P@10 qua 5 cách chia train/validation dao động 0,822 – 0,878, cỡ bằng khoảng chênh giữa các cấu hình
+P@10 qua 5 cách chia train/validation dao động 0,819 – 0,878, cỡ bằng khoảng chênh giữa các cấu hình
 (0,816 – 0,884). Không nên khẳng định cấu hình được chọn vượt trội.
 
 ## Vì sao test (0,781) thấp hơn validation (0,884)
