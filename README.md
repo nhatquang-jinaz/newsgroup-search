@@ -34,13 +34,13 @@ Chỉ vẽ lại biểu đồ: `python -m src.train --plots`, `python -m src.eva
 Notebook EDA (tùy chọn): `pip install jupyter` rồi mở `notebooks/01_eda.ipynb`.
 Kiểm thử (không cần dữ liệu): `python -m pytest -q`.
 
-### Tải dữ liệu
-Chương trình thử nguồn của scikit-learn trước, không được thì dùng bản của gensim-data.
-Số liệu trong bảng trên tính từ bản gensim; xem `data/README.md` để tái lập đúng.
-Mạng chặn cả hai: tải tay một tệp, lưu vào `data/raw/`, giữ nguyên tên, không giải nén.
-
-Dự án đọc thẳng tệp nén nên không gặp lỗi `FileNotFoundError` mà `fetch_20newsgroups`
-đôi khi báo trên Windows khi giải nén.
+### Dữ liệu
+Dùng `fetch_20newsgroups` của scikit-learn, đọc tệp `data/raw/20news-bydate_py3.pkz`
+(bộ nhớ đệm do scikit-learn tạo ra, thường nằm ở `~/scikit_learn_data/`).
+Thư mục `data/raw/` không đưa lên Git. Trên máy khác, chép tệp `.pkz` vào đó; nếu không có,
+scikit-learn tự tải (cần mạng). Nếu Windows báo `FileNotFoundError` khi tải và giải nén, chép tệp
+`.pkz` từ một máy đã tải được. Chỉ dùng tệp `.pkz` do chính mình tạo ra: định dạng này có thể
+chạy mã khi nạp. Chi tiết: `data/README.md`.
 
 ## API
 `GET /api/search?q=space+shuttle+launch&k=1&category=sci.space`
@@ -65,7 +65,7 @@ Lỗi trả về dạng `{"error": "..."}`: 400 (đầu vào sai), 404, 405, 503
 ## Cấu trúc và chức năng từng tệp
 ```
 src/config.py          đường dẫn, chủ đề, seed, lưới tham số
-src/data.py            tải, kiểm tra checksum, đọc và bỏ headers/footers/quotes
+src/data.py            đọc 20 Newsgroups bằng scikit-learn, bỏ headers/footers/quotes
 src/preprocess.py      làm sạch chữ; che email, số điện thoại khi hiển thị
 src/eda.py             báo cáo chất lượng, loại trùng, chia 70/15/15, biểu đồ
 src/features.py        baseline, TF-IDF, xếp hạng, từ khóa đóng góp

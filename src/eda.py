@@ -1,12 +1,14 @@
 """Kiểm tra chất lượng, loại dòng lỗi, chia train/validation/test và vẽ biểu đồ EDA."""
+import hashlib
 import json
 from datetime import date
 
 import pandas as pd
+from sklearn.datasets import _twenty_newsgroups
 from sklearn.model_selection import train_test_split
 
 from src import config
-from src.data import SOURCES, load_raw, path_of
+from src.data import load_raw, pkz_path
 from src.plots import bar_chart, histogram
 from src.preprocess import clean_text
 
@@ -51,7 +53,7 @@ def write_report(report):
     lines = [
         "# Báo cáo chất lượng dữ liệu (tự sinh bởi src/eda.py)", "",
         f"- Nguồn: {report['source']} ({report['source_file']}), {report['source_checksum']}",
-        f"- Ngày tải: {report['downloaded']}",
+        f"- Ngày của tệp dữ liệu trên máy: {report['downloaded']}",
         f"- Số bài thuộc {len(config.CATEGORIES)} chủ đề: {report['raw_rows']}",
         f"- Giá trị thiếu ở cột nội dung: {report['missing_text']}",
     ]
@@ -90,10 +92,10 @@ def main():
     q1, q3 = train["n_tokens"].quantile([0.25, 0.75])
     report = {
         "source": source,
-        "source_url": SOURCES[source]["url"],
-        "source_file": SOURCES[source]["file"],
-        "source_checksum": f"{SOURCES[source]['algorithm']}:{SOURCES[source]['checksum']}",
-        "downloaded": date.fromtimestamp(path_of(source).stat().st_mtime).isoformat(),
+        "source_url": _twenty_newsgroups.ARCHIVE.url,
+        "source_file": pkz_path().name,
+        "source_checksum": "sha256:" + hashlib.sha256(pkz_path().read_bytes()).hexdigest(),
+        "downloaded": date.fromtimestamp(pkz_path().stat().st_mtime).isoformat(),
         "raw_rows": len(raw),
         "missing_text": int(raw["text"].isna().sum()),
         "removed_by_reason": removed["reason"].value_counts().to_dict(),

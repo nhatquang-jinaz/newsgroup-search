@@ -1,22 +1,16 @@
 # Hồ sơ dữ liệu
 
 ## Nguồn
-| | Nguồn chính | Nguồn dự phòng (đã dùng cho kết quả kèm theo) |
-|---|---|---|
-| Nơi phát hành | scikit-learn `fetch_20newsgroups` (máy chủ figshare) | dự án gensim-data (GitHub) |
-| URL | https://ndownloader.figshare.com/files/5975967 | https://github.com/RaRe-Technologies/gensim-data/releases/download/20-newsgroups/20-newsgroups.gz |
-| Tệp | `raw/20news-bydate.tar.gz` | `raw/20-newsgroups.gz` |
-| Checksum | SHA256 `8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610` | MD5 `c92fd4f6640a86d5ba89eaad818a9891` |
+| | |
+|---|---|
+| Nơi phát hành | scikit-learn `fetch_20newsgroups` |
+| URL bộ gốc | https://ndownloader.figshare.com/files/5975967 |
+| Tệp đã dùng | `raw/20news-bydate_py3.pkz` (bộ nhớ đệm scikit-learn tạo từ bộ gốc) |
+| SHA256 của tệp đã dùng | `2de2e13945c4a5869014b1b829e0846f06ce32666df1bdf32eda3a4902d89c57` |
+| Số bài | 18.846 (11.314 train, 7.532 test theo cách chia gốc) |
 
-Ngày tải bản đã dùng: **2026-12-25**.
-
-**Vì sao dùng nguồn dự phòng:** mạng của môi trường chạy chặn figshare. Bản gensim có đủ 18.846 bài
-(11.314 train và 7.532 test theo cách chia gốc), khớp số lượng của bản scikit-learn. Hai bản
-**chưa được so từng byte**. Cả hai đều được cắt bằng chính các hàm bỏ headers, footers, quotes
-của scikit-learn (`src/data.py`).
-
-Muốn chạy lại đúng số liệu kèm theo: `python -m src.data gensim` rồi `python run_pipeline.py --force`.
-Nếu trong `raw/` có tệp của scikit-learn thì chương trình ưu tiên tệp đó, và số liệu có thể lệch nhẹ.
+Tệp `.pkz` được tạo trên từng máy nên mã SHA256 ở máy khác có thể không giống, dù nội dung bài như nhau.
+Tạo lại kết quả: `python run_pipeline.py --force`.
 
 ## Điều khoản và trích dẫn
 - Bộ dữ liệu công khai cho nghiên cứu và học tập; trang nguồn không nêu giấy phép chuẩn.

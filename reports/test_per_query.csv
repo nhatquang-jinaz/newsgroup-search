@@ -1,65 +1,65 @@
 query_id,category,query,p@5,p@10,rr,time_ms,method
-Q05,comp.graphics,free library for plotting three dimensional surfaces,0.6,0.3,0.3333333333333333,0.48253800002839853,Keyword Overlap
-Q06,comp.graphics,color quantization for 24 bit images,0.8,0.5,1.0,0.45135200002732745,Keyword Overlap
-Q07,comp.graphics,looking for animation and modeling package,0.4,0.4,1.0,0.42146099997353303,Keyword Overlap
-Q08,comp.graphics,reading tiff file format specification,1.0,1.0,1.0,0.4617419999703998,Keyword Overlap
-Q13,comp.sys.mac.hardware,adding simms to a mac lc,1.0,1.0,1.0,0.42136299998674076,Keyword Overlap
-Q14,comp.sys.mac.hardware,external floppy drive not working on apple,1.0,0.9,1.0,0.45155300006172183,Keyword Overlap
-Q15,comp.sys.mac.hardware,centris processor speed and fpu,0.8,0.9,1.0,0.4383909999887692,Keyword Overlap
-Q16,comp.sys.mac.hardware,connect printer to macintosh serial port,0.2,0.6,0.5,0.46219299997574126,Keyword Overlap
-Q21,rec.autos,best oil change interval for my vehicle,0.4,0.4,0.3333333333333333,0.46078000002580666,Keyword Overlap
-Q22,rec.autos,sports car horsepower and handling,1.0,1.0,1.0,0.42718899999272253,Keyword Overlap
-Q23,rec.autos,insurance cost for young drivers,0.0,0.1,0.1,0.4277640000509564,Keyword Overlap
-Q24,rec.autos,convertible top leaks in the rain,1.0,0.6,1.0,0.41221200001473335,Keyword Overlap
-Q29,rec.sport.baseball,rookie shortstop fielding statistics,0.4,0.6,1.0,0.44063600000754377,Keyword Overlap
-Q30,rec.sport.baseball,should the designated hitter rule be abolished,0.2,0.5,0.3333333333333333,0.4285919999347243,Keyword Overlap
-Q31,rec.sport.baseball,yankees trade rumors,0.4,0.5,1.0,0.4369230000520474,Keyword Overlap
-Q32,rec.sport.baseball,relief pitching in the bullpen,1.0,0.9,1.0,0.4237439999315029,Keyword Overlap
-Q37,sci.med,kidney stones pain and prevention,0.8,0.6,1.0,0.4237729999658768,Keyword Overlap
-Q38,sci.med,cancer diagnosis and therapy options,1.0,0.7,1.0,0.41738100003385625,Keyword Overlap
-Q39,sci.med,yeast infection and antibiotics,1.0,0.9,1.0,0.4086769999958051,Keyword Overlap
-Q40,sci.med,what causes high blood pressure,0.4,0.4,0.5,0.44183799991515116,Keyword Overlap
-Q45,sci.space,solar sail spacecraft propulsion,1.0,0.9,1.0,0.4358580000598522,Keyword Overlap
-Q46,sci.space,probe sent to mars,0.2,0.3,0.3333333333333333,0.42666000001645443,Keyword Overlap
-Q47,sci.space,rocket fuel and engine design for orbit,0.6,0.6,1.0,0.4401989999678335,Keyword Overlap
-Q48,sci.space,astronauts living on a space station,1.0,0.9,1.0,0.46172800000476855,Keyword Overlap
-Q53,soc.religion.christian,meaning of baptism in the church,1.0,0.8,1.0,0.42820800001663883,Keyword Overlap
-Q54,soc.religion.christian,the doctrine of the trinity,1.0,0.9,1.0,0.42602800010627107,Keyword Overlap
-Q55,soc.religion.christian,is homosexuality a sin according to christians,1.0,1.0,1.0,0.4574229999434465,Keyword Overlap
-Q56,soc.religion.christian,praying to saints and catholic tradition,0.8,0.8,1.0,0.4250580000189075,Keyword Overlap
-Q61,talk.politics.mideast,lebanon hezbollah attacks,1.0,0.9,1.0,0.4341370000702227,Keyword Overlap
-Q62,talk.politics.mideast,history of zionism and jewish settlement,1.0,0.8,1.0,0.4565360000015062,Keyword Overlap
-Q63,talk.politics.mideast,greek and turkish conflict over cyprus,1.0,1.0,1.0,0.4230469999129127,Keyword Overlap
-Q64,talk.politics.mideast,azerbaijan armenians nagorno karabakh,1.0,1.0,1.0,0.42434300007698766,Keyword Overlap
-Q05,comp.graphics,free library for plotting three dimensional surfaces,1.0,0.7,1.0,0.757942999939587,TF-IDF
-Q06,comp.graphics,color quantization for 24 bit images,0.8,0.7,1.0,0.7221319999644038,TF-IDF
-Q07,comp.graphics,looking for animation and modeling package,0.6,0.5,1.0,0.7174109999823486,TF-IDF
-Q08,comp.graphics,reading tiff file format specification,1.0,0.9,1.0,0.7189750000407003,TF-IDF
-Q13,comp.sys.mac.hardware,adding simms to a mac lc,1.0,1.0,1.0,0.7177500000352666,TF-IDF
-Q14,comp.sys.mac.hardware,external floppy drive not working on apple,1.0,1.0,1.0,0.7362820000480497,TF-IDF
-Q15,comp.sys.mac.hardware,centris processor speed and fpu,1.0,0.9,1.0,0.7381950000535653,TF-IDF
-Q16,comp.sys.mac.hardware,connect printer to macintosh serial port,0.8,0.8,1.0,0.7212040000013076,TF-IDF
-Q21,rec.autos,best oil change interval for my vehicle,1.0,0.8,1.0,0.7479019999436787,TF-IDF
-Q22,rec.autos,sports car horsepower and handling,0.8,0.9,1.0,0.6860099999812519,TF-IDF
-Q23,rec.autos,insurance cost for young drivers,0.6,0.4,0.5,0.6957970000485147,TF-IDF
-Q24,rec.autos,convertible top leaks in the rain,0.6,0.3,1.0,0.6771879999405428,TF-IDF
-Q29,rec.sport.baseball,rookie shortstop fielding statistics,0.8,0.8,1.0,0.6804070000043794,TF-IDF
-Q30,rec.sport.baseball,should the designated hitter rule be abolished,1.0,0.8,1.0,0.6870680000474749,TF-IDF
-Q31,rec.sport.baseball,yankees trade rumors,0.8,0.6,1.0,0.6845560000101614,TF-IDF
-Q32,rec.sport.baseball,relief pitching in the bullpen,1.0,1.0,1.0,0.6808229999251125,TF-IDF
-Q37,sci.med,kidney stones pain and prevention,0.6,0.7,1.0,0.7017630000518693,TF-IDF
-Q38,sci.med,cancer diagnosis and therapy options,1.0,0.9,1.0,0.6756870000117488,TF-IDF
-Q39,sci.med,yeast infection and antibiotics,1.0,1.0,1.0,0.6975520000196411,TF-IDF
-Q40,sci.med,what causes high blood pressure,1.0,0.7,1.0,0.6837869999571922,TF-IDF
-Q45,sci.space,solar sail spacecraft propulsion,1.0,1.0,1.0,0.6930600000032427,TF-IDF
-Q46,sci.space,probe sent to mars,0.8,0.5,0.5,0.7003980000490628,TF-IDF
-Q47,sci.space,rocket fuel and engine design for orbit,0.4,0.5,0.5,0.6996519999802331,TF-IDF
-Q48,sci.space,astronauts living on a space station,1.0,1.0,1.0,0.6994240000040008,TF-IDF
-Q53,soc.religion.christian,meaning of baptism in the church,1.0,1.0,1.0,0.7155010000587936,TF-IDF
-Q54,soc.religion.christian,the doctrine of the trinity,0.8,0.9,1.0,0.665979000018524,TF-IDF
-Q55,soc.religion.christian,is homosexuality a sin according to christians,1.0,0.9,1.0,0.7140730000401163,TF-IDF
-Q56,soc.religion.christian,praying to saints and catholic tradition,1.0,0.8,1.0,0.6765929999801301,TF-IDF
-Q61,talk.politics.mideast,lebanon hezbollah attacks,1.0,0.7,1.0,0.6490250000297237,TF-IDF
-Q62,talk.politics.mideast,history of zionism and jewish settlement,0.4,0.5,1.0,0.7001559999935125,TF-IDF
-Q63,talk.politics.mideast,greek and turkish conflict over cyprus,0.8,0.8,0.5,0.6918650000216076,TF-IDF
-Q64,talk.politics.mideast,azerbaijan armenians nagorno karabakh,1.0,1.0,1.0,0.6832359999862092,TF-IDF
+Q05,comp.graphics,free library for plotting three dimensional surfaces,0.6,0.3,0.3333333333333333,0.4053760000033435,Keyword Overlap
+Q06,comp.graphics,color quantization for 24 bit images,0.8,0.5,1.0,0.3998060000185433,Keyword Overlap
+Q07,comp.graphics,looking for animation and modeling package,0.4,0.4,1.0,0.3925060000256053,Keyword Overlap
+Q08,comp.graphics,reading tiff file format specification,1.0,1.0,1.0,0.4065069999796833,Keyword Overlap
+Q13,comp.sys.mac.hardware,adding simms to a mac lc,1.0,1.0,1.0,0.3634509999983493,Keyword Overlap
+Q14,comp.sys.mac.hardware,external floppy drive not working on apple,1.0,0.9,1.0,0.39484799998490416,Keyword Overlap
+Q15,comp.sys.mac.hardware,centris processor speed and fpu,0.8,0.9,1.0,0.38049299996600894,Keyword Overlap
+Q16,comp.sys.mac.hardware,connect printer to macintosh serial port,0.2,0.6,0.5,0.4064589999757118,Keyword Overlap
+Q21,rec.autos,best oil change interval for my vehicle,0.4,0.4,0.3333333333333333,0.4107319999775427,Keyword Overlap
+Q22,rec.autos,sports car horsepower and handling,1.0,1.0,1.0,0.3781230000186042,Keyword Overlap
+Q23,rec.autos,insurance cost for young drivers,0.0,0.1,0.1,0.4119239999909041,Keyword Overlap
+Q24,rec.autos,convertible top leaks in the rain,1.0,0.6,1.0,0.3663349999669663,Keyword Overlap
+Q29,rec.sport.baseball,rookie shortstop fielding statistics,0.4,0.6,1.0,0.3832969999848501,Keyword Overlap
+Q30,rec.sport.baseball,should the designated hitter rule be abolished,0.2,0.5,0.3333333333333333,0.3675959999895895,Keyword Overlap
+Q31,rec.sport.baseball,yankees trade rumors,0.4,0.5,1.0,0.3687759999593254,Keyword Overlap
+Q32,rec.sport.baseball,relief pitching in the bullpen,1.0,0.9,1.0,0.35992599998735386,Keyword Overlap
+Q37,sci.med,kidney stones pain and prevention,0.8,0.6,1.0,0.3713329999754933,Keyword Overlap
+Q38,sci.med,cancer diagnosis and therapy options,1.0,0.7,1.0,0.35626900000806927,Keyword Overlap
+Q39,sci.med,yeast infection and antibiotics,1.0,0.9,1.0,0.36357599998382284,Keyword Overlap
+Q40,sci.med,what causes high blood pressure,0.4,0.4,0.5,0.37371000001940047,Keyword Overlap
+Q45,sci.space,solar sail spacecraft propulsion,1.0,0.9,1.0,0.3579710000281011,Keyword Overlap
+Q46,sci.space,probe sent to mars,0.2,0.3,0.3333333333333333,0.36300900001151604,Keyword Overlap
+Q47,sci.space,rocket fuel and engine design for orbit,0.6,0.6,1.0,0.3727760000060698,Keyword Overlap
+Q48,sci.space,astronauts living on a space station,1.0,0.9,1.0,0.40940700000646757,Keyword Overlap
+Q53,soc.religion.christian,meaning of baptism in the church,1.0,0.8,1.0,0.3826569999887397,Keyword Overlap
+Q54,soc.religion.christian,the doctrine of the trinity,1.0,0.9,1.0,0.3646490000051017,Keyword Overlap
+Q55,soc.religion.christian,is homosexuality a sin according to christians,1.0,1.0,1.0,0.37016099997799756,Keyword Overlap
+Q56,soc.religion.christian,praying to saints and catholic tradition,0.8,0.8,1.0,0.38007099999504135,Keyword Overlap
+Q61,talk.politics.mideast,lebanon hezbollah attacks,1.0,0.9,1.0,0.3531899999984489,Keyword Overlap
+Q62,talk.politics.mideast,history of zionism and jewish settlement,1.0,0.8,1.0,0.379307000002882,Keyword Overlap
+Q63,talk.politics.mideast,greek and turkish conflict over cyprus,1.0,1.0,1.0,0.3607010000337141,Keyword Overlap
+Q64,talk.politics.mideast,azerbaijan armenians nagorno karabakh,1.0,1.0,1.0,0.3739630000154648,Keyword Overlap
+Q05,comp.graphics,free library for plotting three dimensional surfaces,1.0,0.7,1.0,0.6894710000437954,TF-IDF
+Q06,comp.graphics,color quantization for 24 bit images,0.8,0.7,1.0,0.6233760000213806,TF-IDF
+Q07,comp.graphics,looking for animation and modeling package,0.6,0.5,1.0,0.6253440000136834,TF-IDF
+Q08,comp.graphics,reading tiff file format specification,1.0,0.9,1.0,0.6242789999646448,TF-IDF
+Q13,comp.sys.mac.hardware,adding simms to a mac lc,1.0,1.0,1.0,0.6204750000051718,TF-IDF
+Q14,comp.sys.mac.hardware,external floppy drive not working on apple,1.0,1.0,1.0,0.714756999968813,TF-IDF
+Q15,comp.sys.mac.hardware,centris processor speed and fpu,1.0,0.9,1.0,0.6537870000329349,TF-IDF
+Q16,comp.sys.mac.hardware,connect printer to macintosh serial port,0.8,0.8,1.0,0.6566089999751057,TF-IDF
+Q21,rec.autos,best oil change interval for my vehicle,1.0,0.8,1.0,0.651021999999557,TF-IDF
+Q22,rec.autos,sports car horsepower and handling,0.8,0.9,1.0,0.6261839999979202,TF-IDF
+Q23,rec.autos,insurance cost for young drivers,0.6,0.4,0.5,0.6043500000032509,TF-IDF
+Q24,rec.autos,convertible top leaks in the rain,0.6,0.3,1.0,0.5845329999942805,TF-IDF
+Q29,rec.sport.baseball,rookie shortstop fielding statistics,0.8,0.8,1.0,0.5890389999763102,TF-IDF
+Q30,rec.sport.baseball,should the designated hitter rule be abolished,1.0,0.8,1.0,0.5669290000014371,TF-IDF
+Q31,rec.sport.baseball,yankees trade rumors,0.8,0.6,1.0,0.5823050000230978,TF-IDF
+Q32,rec.sport.baseball,relief pitching in the bullpen,1.0,1.0,1.0,0.5894249999869317,TF-IDF
+Q37,sci.med,kidney stones pain and prevention,0.6,0.7,1.0,0.5673329999922316,TF-IDF
+Q38,sci.med,cancer diagnosis and therapy options,1.0,0.9,1.0,0.6037709999873186,TF-IDF
+Q39,sci.med,yeast infection and antibiotics,1.0,1.0,1.0,0.666423999973631,TF-IDF
+Q40,sci.med,what causes high blood pressure,1.0,0.7,1.0,0.7167839999624448,TF-IDF
+Q45,sci.space,solar sail spacecraft propulsion,1.0,1.0,1.0,0.7157010000469199,TF-IDF
+Q46,sci.space,probe sent to mars,0.8,0.5,0.5,0.707564000038019,TF-IDF
+Q47,sci.space,rocket fuel and engine design for orbit,0.4,0.5,0.5,0.7012570000028973,TF-IDF
+Q48,sci.space,astronauts living on a space station,1.0,1.0,1.0,0.6843220000405381,TF-IDF
+Q53,soc.religion.christian,meaning of baptism in the church,1.0,1.0,1.0,0.5893310000146812,TF-IDF
+Q54,soc.religion.christian,the doctrine of the trinity,0.8,0.9,1.0,0.5881509999881018,TF-IDF
+Q55,soc.religion.christian,is homosexuality a sin according to christians,1.0,0.9,1.0,0.6112700000358018,TF-IDF
+Q56,soc.religion.christian,praying to saints and catholic tradition,1.0,0.8,1.0,0.6411239999692953,TF-IDF
+Q61,talk.politics.mideast,lebanon hezbollah attacks,1.0,0.7,1.0,0.5804620000162686,TF-IDF
+Q62,talk.politics.mideast,history of zionism and jewish settlement,0.4,0.5,1.0,0.5916570000294996,TF-IDF
+Q63,talk.politics.mideast,greek and turkish conflict over cyprus,0.8,0.8,0.5,0.6103739999616664,TF-IDF
+Q64,talk.politics.mideast,azerbaijan armenians nagorno karabakh,1.0,1.0,1.0,0.6051850000403647,TF-IDF

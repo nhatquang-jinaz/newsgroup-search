@@ -62,3 +62,11 @@ def test_non_english_words_are_ignored_and_reported(client, query):
     data = client.get("/api/search", query_string={"q": query}).get_json()
     assert data["ignored_words"] == ["chào"]
     assert "bỏ qua" in data["message"] and data["count"] == 1
+
+
+def test_full_document(client):
+    first = client.get("/api/search?q=nasa").get_json()["results"][0]
+    doc = client.get(f"/api/doc/{first['doc_id']}").get_json()
+    assert doc["category"] == first["category"] and doc["text"]
+    assert "john@example.com" not in doc["text"]
+    assert client.get("/api/doc/999999").status_code == 404

@@ -21,7 +21,7 @@ Chỉ mục web gồm cả 7.480 bài. Nhãn chủ đề không phải đặc tr
 | Keyword Overlap | 0,750 | 0,709 (0,619 – 0,794) | 0,857 |
 | TF-IDF | 0,863 | 0,781 (0,709 – 0,847) | 0,938 |
 
-Thời gian một lần tìm đầy đủ trên 7.480 bài: trung bình khoảng 8 ms trên máy đã chạy (phụ thuộc phần cứng).
+Thời gian một lần tìm đầy đủ trên 7.480 bài: trung bình khoảng 7 ms trên máy đã chạy (phụ thuộc phần cứng).
 
 ## Giới hạn
 - Chỉ so khớp từ vựng: không hiểu từ đồng nghĩa, phủ định, ngữ cảnh, từ đa nghĩa.

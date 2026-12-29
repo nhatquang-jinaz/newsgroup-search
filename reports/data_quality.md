@@ -1,7 +1,7 @@
 # Báo cáo chất lượng dữ liệu (tự sinh bởi src/eda.py)
 
-- Nguồn: gensim (20-newsgroups.gz), md5:c92fd4f6640a86d5ba89eaad818a9891
-- Ngày tải: 2026-12-25
+- Nguồn: sklearn (20news-bydate_py3.pkz), sha256:2de2e13945c4a5869014b1b829e0846f06ce32666df1bdf32eda3a4902d89c57
+- Ngày của tệp dữ liệu trên máy: 2026-12-29
 - Số bài thuộc 8 chủ đề: 7834
 - Giá trị thiếu ở cột nội dung: 0
 - Bị loại, quá ngắn hoặc rỗng: 334 bài

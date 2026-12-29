@@ -4,12 +4,12 @@
 
 | Phương pháp | P@5 | P@10 | KTC 95% của P@10 | MRR | Xếp hạng TB (ms) |
 |---|---|---|---|---|---|
-| Keyword Overlap | 0.750 | 0.709 | 0.619 – 0.794 | 0.857 | 0.44 |
-| TF-IDF | 0.863 | 0.781 | 0.709 – 0.847 | 0.938 | 0.70 |
+| Keyword Overlap | 0.750 | 0.709 | 0.619 – 0.794 | 0.857 | 0.38 |
+| TF-IDF | 0.863 | 0.781 | 0.709 – 0.847 | 0.938 | 0.63 |
 
 TF-IDF trừ baseline (P@10, theo cặp truy vấn): +0.072, KTC 95% +0.009 đến +0.138; tốt hơn 19, bằng 5, kém hơn 8 truy vấn.
 
-Một lần tìm đầy đủ trên chỉ mục web (k=10): trung bình 8.3 ms, p95 10.6 ms.
+Một lần tìm đầy đủ trên chỉ mục web (k=10): trung bình 6.8 ms, p95 7.3 ms.
 
 ## Truy vấn TF-IDF kém nhất
 

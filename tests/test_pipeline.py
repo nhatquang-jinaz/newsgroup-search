@@ -1,11 +1,12 @@
-import gzip
-import io
-import json
-import tarfile
+import codecs
+import pickle
 
+import numpy as np
 import pytest
+from sklearn.utils import Bunch
 
-from src.data import read_jsonl, read_tar
+from src import config
+from src.data import PKZ_NAME, load_raw
 from src.eda import clean_frame, split_frame
 from src.features import make_keyword_vectorizer, make_tfidf_vectorizer, rank, score, top_terms
 from src.metrics import precision_at_k, reciprocal_rank
@@ -22,16 +23,25 @@ def test_metrics():
     assert reciprocal_rank([]) == 0
 
 
-def test_read_tar_strips_header_and_quote(tmp_path):
-    message = b"From: a@b.com\nSubject: hi\n\n> quoted line\nreal body text here\n"
-    path = tmp_path / "toy.tar.gz"
-    with tarfile.open(path, "w:gz") as archive:
-        for name in ("x-train/sci.space/1", "x-train/other/2"):
-            info = tarfile.TarInfo(name)
-            info.size = len(message)
-            archive.addfile(info, io.BytesIO(message))
-    frame = read_tar(path, ["sci.space"])
-    assert len(frame) == 1
+def test_load_raw_reads_sklearn_cache(tmp_path, monkeypatch):
+    """Tạo một tệp .pkz tí hon đúng định dạng của scikit-learn."""
+    message = "From: a@b.com\nSubject: hi\n\n> quoted line\nreal body text here\n"
+
+    def bunch(split):
+        return Bunch(data=[message, message], target=np.array([1, 0]),
+                     target_names=["other", "sci.space"],
+                     filenames=np.array([f"C:\\data\\20news-bydate-{split}\\sci.space\\1",
+                                         f"/data/20news-bydate-{split}/other/2"]))
+
+    content = pickle.dumps({"train": bunch("train"), "test": bunch("test")})
+    (tmp_path / PKZ_NAME).write_bytes(codecs.encode(content, "zlib_codec"))
+    monkeypatch.setattr(config, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(config, "CATEGORIES", ["sci.space"])
+
+    frame, source = load_raw()
+    assert source == "sklearn"
+    assert list(frame["source_file"]) == ["20news-bydate-test/sci.space/1",
+                                          "20news-bydate-train/sci.space/1"]
     text = frame.loc[0, "text"]
     assert "real body" in text and "Subject" not in text and "quoted" not in text
 
@@ -53,17 +63,6 @@ def test_vectorizer_vocabulary_comes_from_train_only():
     vectorizer = make_tfidf_vectorizer().fit(["space shuttle"])
     vectorizer.transform(["unseenword"])
     assert "unseenword" not in vectorizer.vocabulary_
-
-
-def test_read_jsonl_matches_tar_format(tmp_path):
-    item = {"topic": "sci.space", "set": "train", "id": "1",
-            "data": "From: a@b.com\nSubject: hi\n\n> quoted line\nreal body text here\n"}
-    path = tmp_path / "toy.gz"
-    with gzip.open(path, "wt", encoding="utf-8") as f:
-        f.write(json.dumps(item) + "\n" + json.dumps(dict(item, topic="other")) + "\n")
-    frame = read_jsonl(path, ["sci.space"])
-    assert list(frame["source_file"]) == ["20news-bydate-train/sci.space/1"]
-    assert "Subject" not in frame.loc[0, "text"] and "quoted" not in frame.loc[0, "text"]
 
 
 def test_keyword_overlap_counts_distinct_words():
