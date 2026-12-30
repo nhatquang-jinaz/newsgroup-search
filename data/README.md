@@ -29,4 +29,3 @@ Tạo lại kết quả: `python run_pipeline.py --force`.
 ## Bộ truy vấn `queries.csv`
 64 truy vấn tự xây dựng (32 validation, 32 test), mỗi chủ đề 4 + 4. Một bài được coi là **liên quan**
 nếu cùng chủ đề với truy vấn. Truy vấn được viết trước khi chạy đánh giá và không sửa sau đó.
-Bản nháp do công cụ AI hỗ trợ soạn: cần đọc lại từng câu trước khi nộp.
